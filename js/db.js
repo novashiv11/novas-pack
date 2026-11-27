@@ -231,7 +231,7 @@ const CLEAN = {
       skillId: id(r.skillId), minutes: num(r.minutes), kg: num(r.kg), clinic: str(r.clinic, 120),
       symptoms: Array.isArray(r.symptoms) ? r.symptoms.filter((f) => id(f)).slice(0, 20) : undefined, task: id(r.task),
       mood: [1, 2, 3].includes(r.mood) ? r.mood : undefined,
-      count: Number.isInteger(r.count) && r.count >= 0 && r.count <= 500 ? r.count : undefined,
+      count: Number.isInteger(r.count) && r.count >= 0 && r.count <= 500 ? r.count : undefined, photo: photo(r.photo),
       sample: r.sample === true || undefined,
     });
   },

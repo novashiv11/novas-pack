@@ -2,7 +2,7 @@
 
 The **co-captain** (Claude, the main session) updates this file after every step and commits it, so no work is lost when a session stops or hits a usage limit. The full backlog is in `docs/crq.md` and decisions are in `docs/decisions.md`.
 
-**Last updated:** 7 Nov 2026 (v12 live: Today's story).
+**Last updated:** 27 Nov 2026 (security check done; v12.2 live).
 
 ## How we never lose work
 1. Every request from Shiv goes into `docs/crq.md` first, with an ID, before any work starts.
@@ -35,6 +35,7 @@ The **co-captain** (Claude, the main session) updates this file after every step
 | v10 (16 Oct) | Pro training: pictures and level-check questions for the Advanced skills, Challenge mode (the 3 Ds) from level 2, 3 new Academy lessons |
 | v11–v11.2 (16–17 Oct) | One tap, not typing (chips, autocomplete, usually-now); cat and rabbit skills; QA fixes; train first, log after (Skip the timer) |
 | v12 (7 Nov) | "📸 Today's story" on Today: real logs become a Story card ("Day 4 of Heel", today's photo, walk/training minutes) plus caption with @novathehumanhandler. No XP for sharing |
+| v12.2 (27 Nov) | Security check before sharing the link. No secrets or keys in files or history; the workflow runs only on Shiv's pushes; all text is rendered as text (no HTML injection); backup import accepts only safe image data. Added a Content-Security-Policy to the app and Pack Card. Fix: walk/play/training photos are now kept in backups |
 
 Tests: 27 game tests pass; smoke runs at 320 px light and 390 px dark with no errors, no sideways scroll and no small targets.
 
