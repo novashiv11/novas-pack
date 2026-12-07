@@ -285,22 +285,4 @@ function mountInAppBanner() {
   if (el) slot.append(el);
 }
 
-/** A 150 ms cross-fade between screens where the browser supports view transitions (and motion is OK). */
-function crossFade(e) {
-  if (!document.startViewTransition || !motionOK() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const a = e.target.closest && e.target.closest('a[href^="#/"]');
-  if (!a || a.target || document.querySelector("dialog[open]")) return;
-  const href = a.getAttribute("href");
-  if (href === location.hash) return;
-  e.preventDefault();
-  document.startViewTransition(() => new Promise((resolve) => {
-    addEventListener("hashchange", () => resolve(), { once: true }); // app.js redraws on hashchange first
-    setTimeout(resolve, 300); // never hold the page
-    location.hash = href;
-  }));
-}
-
-// install.js (loaded first) queues early callers until app.js takes over the hook, so one call is enough.
-if (typeof window.NP_onUpdateReady === "function") window.NP_onUpdateReady(showUpdateReady);
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountInAppBanner); else mountInAppBanner();
-document.addEventListener("click", crossFade);
+// (v13: the old click cross-fade is gone: app.js runs one transition per screen change, so two never clash.)

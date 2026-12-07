@@ -61,7 +61,7 @@ export function training(main, arg, sub) {
     : (ordered.find((s) => ((a.progress[s.id] || {}).level || 0) < 3) || ordered[0] || {}).id;
   put(main, sampleStrip(p),
     pageHead("Train"), trainNav("skills"), levelStrip(p, a),
-    novaSay(!skills.length ? `Skills for ${kindOf(p)} are coming. Stamps and lessons are open now.` : q && q.done ? "Today's quest is done. Proud of you both." : q ? `Weakest link first: ${q.statLabel}. Five minutes. Go.` : "Short, happy sessions. Stop while it's still fun.", !skills.length ? "think" : q && q.done ? "proud" : ""));
+    skills.length ? null : novaSay(`Skills for ${kindOf(p)} are coming. Stamps and lessons are open now.`, "think"));
   if (!skills.length) {
     put(main, h("div.card.soon-card",
       h("img.disc", { src: NOVA, alt: "", width: "56", height: "56" }),
@@ -72,15 +72,14 @@ export function training(main, arg, sub) {
           p.species === "chicken" ? null : h("button.linkish", { type: "button", "data-k": "soon-log", onclick: () => eventSheet("training") }, "Log practice")))));
   }
   if (q) {
-    put(main, h("section.quest-card.tq", { "aria-labelledby": "dq-h" },
-      h("span.tq-em", { "aria-hidden": "true" }, skillEmoji(q.skillId)),
-      h("p.eyebrow", { id: "dq-h" }, "Today's quest · optional"),
-      howTo(q.skillId, q.text, { k: "quest-howto" }),
-      q.done ? h("p.small", em("✅"), " Done today. Nova approves.")
-        : h("div.row-btns.left", h("a.btn.btn-blue", { href: `#/train/${encodeURIComponent(q.skillId)}/start`, "data-k": "quest-start" }, em("⏱️"), " Start the timer")),
-      h("button.linkish", { type: "button", "data-k": "swap-focus", onclick: () => focusPicker(p, skills) }, "Change this week's skill")));
+    // v13: one compact row — what, how long, Start. Steps live on the skill page.
+    put(main, h(`section.tq2${q.done ? ".done" : ""}`, { "aria-labelledby": "dq-h" },
+      h("a.tq2-em", { href: `#/train/${encodeURIComponent(q.skillId)}`, "data-k": "quest-howto", "aria-label": `How to do ${q.name}` }, skillEmoji(q.skillId)),
+      h("div.tq2-t", h("p.tq2-eye", { id: "dq-h" }, q.done ? "Done today ✅" : "This week"), h("b", q.name), h("span", `${q.minutes} min, ${q.place}`)),
+      q.done ? null : h("a.btn.btn-blue.tq2-go", { href: `#/train/${encodeURIComponent(q.skillId)}/start`, "data-k": "quest-start" }, "Start"),
+      h("button.linkish.tq2-swap", { type: "button", "data-k": "swap-focus", onclick: () => focusPicker(p, skills) }, "Change skill")));
   }
-  if (!p.sample && quizSkills(p).length) {
+  if (!p.sample && quizSkills(p).length && !p.placement && !a.sessions.length) { // only for brand-new pets
     put(main, h("a.lc-pill", { href: "#/placement", "data-k": "lc-open" }, em("🧭"), h("span", p.placement ? "Redo the level check" : "Already trained? Take the level check"), chevron()));
   }
   let secN = 0;
@@ -94,7 +93,8 @@ export function training(main, arg, sub) {
   put(main, h("details.fold.how-levels", h("summary", "How levels work"),
     h("p.small", `Levels need ${LEVEL_REQ.slice(1).join(", ")} sessions, each with a self-check at a harder place: home, garden, street, park (or, for skills like stay and alone time, a little longer each time). Up to ${CAPS.sessions} sessions per skill, and ${CAPS.sessionsPerDay} in total, count each day.`),
     h("p.small", "Every 4 weeks of practice earns a grace week (up to 2), so one busy week won't break your practice weeks."),
-    h("p.small", "💛 Kind methods only: treats, toys and praise. No shouting, no shock, prong or choke collars.")));
+    h("p.small", "💛 Kind methods only: treats, toys and praise. No shouting, no shock, prong or choke collars."),
+    !p.sample && quizSkills(p).length ? h("a.text-link", { href: "#/placement", "data-k": "lc-redo" }, p.placement ? "Redo the level check" : "Take the level check") : null));
 }
 
 /** The partner's level at the top of the path: "Bran · Level 3 · 40 XP to next", with a gold bar (XP is a reward). */

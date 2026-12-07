@@ -323,3 +323,42 @@ details.howto,.sk-steps .howto{border:0;background:color-mix(in srgb,var(--blue)
 .tod-night .st-story{background:rgba(255,255,255,.18);color:#F5EEE4}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st-story{background:rgba(255,255,255,.14);color:#F5EEE4}}
 :root[data-theme="dark"] .st-story{background:rgba(255,255,255,.14);color:#F5EEE4}
+
+/* ================= v13: a compact, action-first Today ================= */
+/* The hero is half the height: photo on the left, name and today's count beside it, then Nova's line and the week. */
+.td-wrap>.stage{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pet name" "pet count" "pet story" "say say" "week week";justify-items:start;align-items:center;text-align:left;column-gap:14px;row-gap:2px;padding:14px 14px 12px}
+.td-wrap>.stage .st-pet{grid-area:pet;width:96px;height:96px;align-self:center}
+.td-wrap>.stage .st-face{width:74px;height:74px}
+.td-wrap>.stage .st-emoji{font-size:40px}
+.td-wrap>.stage .st-mood{width:30px;height:30px;font-size:16px;right:-2px;bottom:0}
+.td-wrap>.stage .st-cam{width:44px;height:44px;font-size:18px;left:-8px;bottom:-6px}
+.td-wrap>.stage .st-name{grid-area:name;margin:0;font-size:1.6rem;align-self:end}
+.td-wrap>.stage .st-count{grid-area:count;font-size:var(--t14)}
+.td-wrap>.stage .st-story{grid-area:story;margin-top:4px;min-height:44px}
+.td-wrap>.stage .st-say{grid-area:say;justify-self:stretch;margin-top:10px}
+.td-wrap>.stage .td-week{grid-area:week;justify-self:stretch;margin-top:8px;gap:6px 10px;justify-content:space-between;flex-wrap:wrap}
+.td-wrap>.stage .td-week .wk-dot{width:26px;height:26px;font-size:11px}
+.td-wrap>.stage .td-wk-t{font-size:var(--t12)}
+.td-wrap>.stage .st-sun{width:34px;height:34px;top:12px;right:14px}
+.td-wrap>.stage .st-cloud.c2{top:auto;bottom:62px}
+.td-wrap>.stage:has(.st-polaroid) .st-sun{display:none}
+.td-wrap>.stage .st-polaroid{left:auto;right:12px;top:10px;transform:rotate(5deg)}
+.td-wrap>.stage .st-polaroid:active{transform:rotate(5deg) scale(.96)}
+@media (max-width:359px){.td-wrap>.stage .st-pet{width:84px;height:84px}.stage .st-face{width:64px;height:64px}.stage .st-name{font-size:1.4rem}}
+/* Rows: the whole row is the button; no "+" circles to collide with the big + button. "Next" stays. */
+.td-row{grid-template-columns:64px minmax(0,1fr) auto}
+.td-row .td-plus{display:none}
+/* Top bar: one pet = just the photo (the name is in the hero). */
+.switcher:not(.multi) .pet-chip[aria-pressed="true"]{width:44px;padding:0;justify-content:center;border-radius:50%}
+.switcher:not(.multi) .pet-chip[aria-pressed="true"] .pet-chip-name,.switcher:not(.multi) .pet-chip[aria-pressed="true"] .sample-dot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* v13 Train: the quest is one compact row */
+.tq2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin-top:12px;padding:12px 14px;border-radius:20px;background:linear-gradient(150deg,#D5E7F5 0%,var(--surface) 80%);box-shadow:var(--elev)}
+.tq2-em{grid-row:1/3;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--surface);font-size:28px;text-decoration:none;box-shadow:var(--elev)}
+.tq2-t{display:flex;flex-direction:column;min-width:0}
+.tq2-eye{margin:0;font-size:var(--t12);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c-train)}
+.tq2-t b{font-family:var(--f-display);font-size:var(--t18);line-height:1.2}
+.tq2-t span{font-size:var(--t12);color:var(--muted);font-weight:600}
+.tq2-go{min-height:44px;padding:0 18px}
+.tq2-swap{grid-column:2/4;justify-self:start;min-height:44px;font-size:var(--t14);font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tq2{background:linear-gradient(150deg,#1D3446 0%,var(--surface) 80%)}}
+:root[data-theme="dark"] .tq2{background:linear-gradient(150deg,#1D3446 0%,var(--surface) 80%)}

@@ -113,7 +113,11 @@ function draw() {
   const paint = () => paintRoute(name, arg, sub, navigated, focusKey, y);
   if (dir && document.startViewTransition && motionOK()) {
     document.documentElement.dataset.nav = dir;
-    try { document.startViewTransition(paint); } catch { paint(); }
+    try {
+      const t = document.startViewTransition(paint);
+      // A new tap can cut a slide short; that's fine, so don't report it as an error.
+      [t.ready, t.finished, t.updateCallbackDone].forEach((x) => x && x.catch(() => {}));
+    } catch { paint(); }
   } else paint();
 }
 let lastNav = { name: "", depth: 0 };

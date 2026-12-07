@@ -2,7 +2,7 @@
 
 The **co-captain** (Claude, the main session) updates this file after every step and commits it, so no work is lost when a session stops or hits a usage limit. The full backlog is in `docs/crq.md` and decisions are in `docs/decisions.md`.
 
-**Last updated:** 27 Nov 2026 (security check done; v12.2 live).
+**Last updated:** 7 Dec 2026 (v13: less text, more doing).
 
 ## How we never lose work
 1. Every request from Shiv goes into `docs/crq.md` first, with an ID, before any work starts.
@@ -36,6 +36,7 @@ The **co-captain** (Claude, the main session) updates this file after every step
 | v11–v11.2 (16–17 Oct) | One tap, not typing (chips, autocomplete, usually-now); cat and rabbit skills; QA fixes; train first, log after (Skip the timer) |
 | v12 (7 Nov) | "📸 Today's story" on Today: real logs become a Story card ("Day 4 of Heel", today's photo, walk/training minutes) plus caption with @novathehumanhandler. No XP for sharing |
 | v12.2 (27 Nov) | Security check before sharing the link. No secrets or keys in files or history; the workflow runs only on Shiv's pushes; all text is rendered as text (no HTML injection); backup import accepts only safe image data. Added a Content-Security-Policy to the app and Pack Card. Fix: walk/play/training photos are now kept in backups |
+| v13 (7 Dec) | Less text: compact Today hero (photo left, half the height, list visible), no "+" circles on rows, one-pet top bar shows just the photo; Train quest is one row (skill, minutes, Start), Nova bubble and level-check banner only for new pets; fixed a double-transition console error |
 
 Tests: 27 game tests pass; smoke runs at 320 px light and 390 px dark with no errors, no sideways scroll and no small targets.
 
