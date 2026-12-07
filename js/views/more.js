@@ -390,7 +390,7 @@ function profile(main) {
       ["dog", "cat", "rabbit"].includes(p.species) && !(neu && neu.yes) && p.sex !== "male" ? item("Last season", p.lastSeason ? fmtDate(p.lastSeason) : "") : null,
       item("Allergies", p.allergies), item("Conditions", p.conditions)),
     h("div.top-actions", h("button.btn.btn-blue", { type: "button", "data-k": "edit-profile", onclick: () => openPetSheet(p, { openProfile: true }) }, "Edit profile")),
-    h("p.small.muted", "It's on the vet summary, and the vet's numbers show as call buttons if Nova ever says to call. Stays on this device."));
+    h("p.small.muted", "Shown on the vet summary, with one-tap call buttons. Stays on this phone."));
 }
 
 function unitsPage(main) {
@@ -411,7 +411,7 @@ function backup(main) {
     h("section.sec.bk",
       h("div.bk-status", h("span.bk-ico", { "aria-hidden": "true" }, "💾"),
         h("div", h("b", S.settings.lastBackup ? `Last backup: ${fmtDate(S.settings.lastBackup)}` : "No backup yet"),
-          h("p.small.muted", "Your diary lives only on this device. A backup is one file you keep in your email or cloud drive, and import on a new phone."))),
+          h("p.small.muted", "Your diary is only on this phone. A backup is one file you can keep safe and restore anytime."))),
       h("p.small.bk-note", h("b", "Good to know: "), "the file is plain text and includes your Growth Journal lines. Keep it somewhere private."),
       h("p.small.muted", h("b", "Storage: "), persisted),
       h("button.btn.btn-blue.wide", { type: "button", "data-k": "export", onclick: exportBackup }, "Back up now")),
@@ -425,7 +425,7 @@ function install(main) {
     back("Install the app"),
     h("section.sec",
       isStandalone() ? h("p", "Installed. Nice. Your diary opens like an app and works offline.")
-        : h("p", "Free, no app store. Installed, it opens like an app, works offline, and your phone is less likely to clear it."),
+        : h("p", "Free, no app store. Opens like an app and works offline."),
       card,
       isStandalone() ? null : h("ol.install-steps",
         h("li", h("b", "iPhone or iPad (Safari): "), "tap Share, then ", h("b", "Add to Home Screen"), "."),
@@ -457,7 +457,7 @@ export function importForm(defaultMode) {
 }
 
 async function deleteAll() {
-  if (!(await confirmBox("Delete all data?", "Every pet, entry, stamp, journal line and setting on this device will be deleted, including your Pack Card choices and streak. This can't be undone.", "Delete everything", true))) return;
+  if (!(await confirmBox("Delete all data?", "Everything on this phone will be deleted: pets, logs, stamps, journal. This can't be undone. Back up first?", "Delete everything", true))) return;
   await wipe();
   toast("Everything deleted from this device.");
   location.hash = "#/welcome";

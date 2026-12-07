@@ -66,7 +66,7 @@ export function training(main, arg, sub) {
     put(main, h("div.card.soon-card",
       h("img.disc", { src: NOVA, alt: "", width: "56", height: "56" }),
       h("div", h("h2", `Skills for ${kindOf(p)}: coming soon`),
-        h("p", "Until then, collect Adventure stamps and take Academy lessons. Every care log still counts."),
+        h("p", "Collect stamps and take lessons meanwhile."),
         h("div.row-btns.left",
           h("a.btn.btn-line.sm", { href: "#/adventures", "data-k": "soon-adv" }, "Adventures"),
           p.species === "chicken" ? null : h("button.linkish", { type: "button", "data-k": "soon-log", onclick: () => eventSheet("training") }, "Log practice")))));
@@ -92,7 +92,7 @@ export function training(main, arg, sub) {
   put(main, skills.length ? streakCard(p) : null, weekly(p, a));
   put(main, h("details.fold.how-levels", h("summary", "How levels work"),
     h("p.small", `Levels need ${LEVEL_REQ.slice(1).join(", ")} sessions, each with a self-check at a harder place: home, garden, street, park (or, for skills like stay and alone time, a little longer each time). Up to ${CAPS.sessions} sessions per skill, and ${CAPS.sessionsPerDay} in total, count each day.`),
-    h("p.small", "Every 4 weeks of practice earns a grace week (up to 2), so one busy week won't break your practice weeks."),
+    h("p.small", "Every 4 weeks of practice earns a grace week (up to 2)."),
     h("p.small", "💛 Kind methods only: treats, toys and praise. No shouting, no shock, prong or choke collars."),
     !p.sample && quizSkills(p).length ? h("a.text-link", { href: "#/placement", "data-k": "lc-redo" }, p.placement ? "Redo the level check" : "Take the level check") : null));
 }
@@ -244,7 +244,7 @@ function focusPicker(p, skills) {
   const skip = new Set(((S.settings.notForUs || {})[p.id]) || []);
   sheet("This week's skill", (body, close) => {
     put(body,
-      h("p.sheet-intro", "Your daily and weekly quests will follow it until Sunday. Pick what helps your real life most."),
+      h("p.sheet-intro", "Quests follow it until Sunday. Pick what helps most."),
       h("ul.pick-list", skills.filter((s) => !skip.has(s.id)).map((s) => h("li", h("button.pick-row", { type: "button", "data-k": `focus-${s.id}`, onclick: async () => {
         await setSetting("focus", { ...(S.settings.focus || {}), [p.id]: { skillId: s.id, week: weekBounds(Date.now())[0] } }, { quiet: false });
         close(); toast(`This week: ${skillName(s)}. Small sessions, big difference.`);

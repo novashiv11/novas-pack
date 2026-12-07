@@ -271,7 +271,7 @@ function poopSection(main, p) {
           h("span.hv-badge", { "aria-hidden": "true" }, "💩"),
           h("div", h("b.hv-big", total ? `${total} poop${total === 1 ? "" : "s"}` : "None yet"), h("p.small.muted", "in the last 7 days"))),
         weekStrip(p, week),
-        h("p.small.muted", "Brown days had a poop. Tan days had something that wasn't typical (looser, harder or flagged).")),
+        h("p.small.muted", "Brown: normal poop. Tan: something unusual.")),
       ),
     h("div.sticky-cta.hv-cta", h("button.btn.btn-blue.wide", { type: "button", "data-k": "log-poop", onclick: () => eventSheet("poop") }, em("💩"), " Log a poop")),
     h("section.sec", { "aria-labelledby": "ph-h" },

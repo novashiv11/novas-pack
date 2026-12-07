@@ -219,7 +219,7 @@ function nudge(p, a, tr) {
   if (!S.settings.partnerCardOffered && days >= 7 && a && tr) {
     return h("aside.nudge.nudge-card", { "aria-labelledby": "nudge-h" },
       h("div.nudge-top", h("span.nudge-ic", { "aria-hidden": "true" }, "📸"), h("h2.nudge-h", { id: "nudge-h" }, `A week in. Share ${p.name}'s card?`)),
-      h("p", "Level, stats and badges on one image. Made on your phone; the photo never leaves it unless you share it."),
+      h("p", "Level, stats and badges in one picture. Made on your phone."),
       h("div.row-btns.left",
         h("button.btn.btn-blue.sm", { type: "button", "data-k": "nudge-card", onclick: async () => { await setSetting("partnerCardOffered", true); openPartnerCard(p, a, tr); } }, "Make the card"),
         h("button.btn.btn-line.sm", { type: "button", "data-k": "nudge-card-no", onclick: () => setSetting("partnerCardOffered", true, { quiet: false }) }, "Not now")));

@@ -733,7 +733,7 @@ export function studio(main) {
       h("div",
         h("h2.st-title", "Nova's Art Studio"),
         h("p.st-lede", `${name}'s week as a picture, made on your phone from what you really did. Go on, play.`))),
-    p.sample ? h("aside.st-sample", h("p", "This is the sample diary, so the picture is a demo and the frames stay locked. Add your own pet and your real days start unlocking them."), h("a.btn.btn-line.sm", { href: "#/welcome/add" }, "Add your pet")) : null,
+    p.sample ? h("aside.st-sample", h("p", "Sample diary: a demo picture. Add your own pet to make real art."), h("a.btn.btn-line.sm", { href: "#/welcome/add" }, "Add your pet")) : null,
     stage,
     caption,
     h("div.st-chips", { role: "group", "aria-label": "Art style" }, styleBtns),
@@ -750,7 +750,7 @@ export function studio(main) {
       h("div.st-frames", frameTiles)),
     h("ul.st-legend", { "aria-label": "How the picture is drawn" }, legend.map(([a, b]) => h("li", h("b", `${a}: `), b)),
       h("li", h("b", "Everything else: "), "sprinkles")),
-    h("p.st-foot", "Made on your phone, from your own logs. Nothing is uploaded and you choose where a saved picture goes. Playing here earns no XP: that stays for real-life things.")));
+    h("p.st-foot", "Made on your phone from your logs. Nothing is uploaded.")));
 
   // --- drawing and animation ---
   const t0 = performance.now();

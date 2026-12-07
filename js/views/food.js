@@ -11,20 +11,20 @@ import { GUIDE_PHOTOS } from "../../data/media.js";
 const FEED_TIPS = {
   dog: [
     ["⚖️", "How much", "Start with the food label for your dog's ideal weight, then adjust. Every 2 weeks, check: you should feel the ribs easily under a thin layer, and see a waist from above."],
-    ["🕰️", "How often", "Most adult dogs do well on 2 meals a day. Puppies need 3 to 4 (ask your vet when to drop to 2)."],
-    ["🥣", "Mixing", "Kibble with a spoon of wet food, or soaked in warm water, is fine (that's Nova's dinner above). Count both in the day's amount. Lift any wet or soaked food not eaten within 30 minutes."],
+    ["🕰️", "How often", "Most adult dogs: 2 meals a day. Puppies: 3 to 4 (ask your vet)."],
+    ["🥣", "Mixing", "Mixing kibble with a spoon of wet food is fine. Count both in the day's total."],
     ["🐕‍🦺", "Big, deep-chested dogs", "Like German Shepherds: split food into 2 or more meals, use a slow feeder if they gulp, and many vets suggest about an hour's rest after eating before running or rough play. A swollen, hard belly or retching with nothing coming up is an emergency."],
     ["🍪", "Treats", "Treats and chews: at most about a tenth of the day's food. Use part of dinner for training instead."],
     ["🔄", "Changing food", "Switch over 7 to 10 days, mixing in a bit more of the new food each day."],
-    ["💧", "Water", "Fresh water all day. Wash bowls daily."],
-    ["🧠", "Make it a game", "Ask for a calm sit before the bowl goes down. Lick mats, snuffle mats or scattering kibble on grass turn dinner into brain work."],
+    ["💧", "Water", "Fresh water all day. Rabbits need unlimited hay and water."],
+    ["🧠", "Make it a game", "Ask for a calm sit before the bowl goes down. Snuffle mats make dinner a game."],
     ["🛑", "Never", "Never take food away to \"show who's boss\". If your dog guards their bowl, drop a tasty extra in as you walk past, and ask a reward-based trainer."],
   ],
   other: [
-    ["⚖️", "How much", "Follow the food label for your pet's ideal weight and check their body shape every couple of weeks. Your vet can show you how."],
+    ["⚖️", "How much", "Follow the label for their ideal weight. Your vet can check body shape."],
     ["🍪", "Treats", "Treats: at most about a tenth of the day's food."],
     ["🔄", "Changing food", "Switch slowly, over 7 to 10 days."],
-    ["💧", "Water", "Fresh water all day (many cats drink more from a fountain or a wide bowl). Rabbits need unlimited hay and water."],
+    ["💧", "Water", "Fresh water all day. Rabbits need unlimited hay and water."],
   ],
 };
 function feedingGuide(p) {

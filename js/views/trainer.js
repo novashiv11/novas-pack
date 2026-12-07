@@ -74,7 +74,7 @@ export function trainer(main, arg) {
         row("Care tasks", `+${XP.care} each`, P.care),
         row("Academy lessons", `+${XP.lesson} once each`, P.lessons),
         row("Weekly quests", `+${XP.quest} each`, P.quests))),
-      h("p.small.muted", "XP comes from real things you did, worked out from your diary. Never from opening the app, likes or shares.")),
+      h("p.small.muted", "XP comes only from real things you logged. Never from opens or shares.")),
     curveSection(p),
     isCoach ? goPro() : h("p.note-line", em("🎓"), " At Coach rank (1,000 XP), Nova shows how people get qualified to train other people's dogs for real."),
     nameForm());
@@ -100,7 +100,7 @@ function goPro() {
     h("h2", { id: "gp-h" }, em("🚀"), " Go pro"),
     h("p", "Want to train other people's dogs for real? Here's how people get qualified."),
     h("ul.gopro-list", routes.map((r) => h("li", h("b", r.title), h("p.small", r.text), h("a", { href: r.url, rel: "noopener" }, r.link)))),
-    h("p.small.muted", "Nova's Pack isn't affiliated with any of these. Check current details, costs and accreditation yourself."));
+    h("p.small.muted", "Not affiliated. Check details and costs yourself."));
 }
 
 // ---------- the 1% curve: small multiples, one per measure (different scales never share an axis) ----------
