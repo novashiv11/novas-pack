@@ -291,7 +291,9 @@ export function todayCard(p) {
     petStage(p, done, total, line, mood),
     h("section.td", { "aria-labelledby": "td-sec-h" },
     h("div.td-sec", h("h2", { id: "td-sec-h" }, "Today"),
-      h("button.linkish", { type: "button", "data-k": "td-edit", onclick: () => editList(p) }, "Edit list")),
+      h("div.td-sec-btns",
+        h("button.linkish", { type: "button", "data-k": "td-edit", onclick: () => editList(p) }, "Edit list"),
+        h("button.btn.btn-blue.sm.td-log", { type: "button", "data-k": "td-log", onclick: () => logSheet(p) }, "＋ Log"))),
     h("ul.td-list", rows.map((r, i) => rowTile(p, r, prevs[i], i === nextIdx(rows)))),
     h("div.td-foot",
       S.settings.plan && S.settings.plan.anchor

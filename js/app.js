@@ -201,7 +201,7 @@ function drawChrome(name) {
   tabbar.hidden = name === "welcome" || !pets.length;
   document.body.classList.toggle("care-only", !!S.settings.careOnly);
   const onSkillPage = name === "train" && /^#\/train\/[^/]+/.test(location.hash); // the skill page has its own big Start button
-  fab.hidden = !p || !["home", "train", "health", "adventures"].includes(name) || onSkillPage;
+  fab.hidden = !p || !["train", "health", "adventures"].includes(name) || onSkillPage; // Home has "＋ Log" in its Today header
   document.body.classList.toggle("has-fab", !fab.hidden);
   // A small dot on Health when something real is due or overdue for this pet.
   let due = false;
