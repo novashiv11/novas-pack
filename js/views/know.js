@@ -4,7 +4,9 @@
 // length, three skills to start with and a gentle tip for anything they find hard. No XP for answers, no diagnosis,
 // no labels: it only describes today, and a vet or a qualified reward-based trainer can help with worries.
 
-import { pet, save } from "../state.js";
+import { pet, save, S, setSetting } from "../state.js";
+import { weekBounds } from "../game.js";
+import { gameOf } from "./gameui.js";
 import { h, put, motionOK, buzz } from "../util.js";
 import { subBar, NOVA } from "./parts.js";
 import { skillsFor } from "../logic.js";
@@ -205,6 +207,17 @@ export function knowPet(main) {
     const row = { ...p, traits, traitsAt: Date.now() };
     try { await save("pets", row, { quiet: true }); } catch (ex) { stage.replaceChildren(h("p.form-error", saveError(ex))); return; }
     const g = traitTips(row);
+    // The plan becomes real: the first start skill not yet at level 3 is this week's skill, unless one was already picked.
+    let focusNote = null;
+    try {
+      const wk = weekBounds(Date.now())[0], cur = (S.settings.focus || {})[row.id];
+      const prog = gameOf(row).progress || {};
+      const pick = g.startSkills.find((id) => ((prog[id] || {}).level || 0) < 3);
+      if (pick && !(cur && cur.week === wk)) {
+        await setSetting("focus", { ...(S.settings.focus || {}), [row.id]: { skillId: pick, week: wk } });
+        focusNote = pick;
+      }
+    } catch { /* the plan still shows */ }
     close.querySelector(".vh").textContent = "Back to Home";
     const byId = Object.fromEntries(skillsFor(row).map((s) => [s.id, s]));
     stage.replaceChildren(h(`section.lc2-card.lc2-done.kn-res${motionOK() ? ".in" : ""}`, { "aria-labelledby": "kn-h" },
@@ -213,6 +226,7 @@ export function knowPet(main) {
       h("div.kn-box", h("h2.kn-h", "Best rewards"), h("p", g.rewards)),
       h("div.kn-box", h("h2.kn-h", "Session length"), h("p", `${g.minutes} minute${g.minutes === 1 ? "" : "s"} at a time. Stop while they still want more.`)),
       g.startSkills.length ? h("div.kn-box", h("h2.kn-h", "Start with"), h("ul.kn-skills", g.startSkills.map((id) => h("li", h("a.kn-skill", { href: `#/train/${id}`, "data-k": `kn-go-${id}` }, h("span", { "aria-hidden": "true" }, SKILL_E[id] || skillEmoji(id)), h("b", skillName(byId[id])), h("span.kn-arrow", { "aria-hidden": "true" }, "›")))))) : null,
+      focusNote ? h("p.kn-focus", "🎯 ", h("b", `${skillName(byId[focusNote])}`), " is this week's skill. Change it any time on Train.") : null,
       g.tips.length ? h("div.kn-box", h("h2.kn-h", "Kind tips"), g.tips.map((x) => h("p", x))) : null,
       h("p.small.muted", "This is a snapshot of today, not a label. It can change, and you can redo it any time. No XP for answers."),
       h("a.btn.btn-blue.wide", { href: "#/home", "data-k": "kn-home" }, "Go to Home"),

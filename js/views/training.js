@@ -77,7 +77,7 @@ export function training(main, arg, sub) {
     // v13: one compact row — what, how long, Start. Steps live on the skill page.
     put(main, h(`section.tq2${q.done ? ".done" : ""}`, { "aria-labelledby": "dq-h" },
       h("a.tq2-em", { href: `#/train/${encodeURIComponent(q.skillId)}`, "data-k": "quest-howto", "aria-label": `How to do ${q.name}` }, skillEmoji(q.skillId)),
-      h("div.tq2-t", h("p.tq2-eye", { id: "dq-h" }, q.done ? "Done today ✅" : "This week"), h("b", q.name), h("span", `${q.minutes} min, ${q.place}`)),
+      h("div.tq2-t", h("p.tq2-eye", { id: "dq-h" }, q.done ? "Done today ✅" : "This week"), h("b", q.name), h("span", `${p.traits && traitTips(p) ? Math.max(1, Math.min(q.minutes, traitTips(p).minutes)) : q.minutes} min, ${q.place}`)),
       q.done ? null : h("a.btn.btn-blue.tq2-go", { href: `#/train/${encodeURIComponent(q.skillId)}/start`, "data-k": "quest-start" }, "Start"),
       h("button.linkish.tq2-swap", { type: "button", "data-k": "swap-focus", onclick: () => focusPicker(p, skills) }, "Change skill")));
   }
@@ -194,6 +194,9 @@ function streakCard(p) {
 
 // ---------- one skill ----------
 function skillPage(main, p, sk) {
+  // Know your pet: their best reward and a session length that suits them (never longer than the skill's own).
+  const tips = p && p.traits ? traitTips(p) : null;
+  const mins = tips ? Math.max(1, Math.min(sk.minutes || 5, tips.minutes)) : (sk.minutes || 5);
   const a = gameOf(p);
   const pr = a.progress[sk.id] || { level: 0, sessions: 0, next: 1, need: 3, toGo: 3, ready: false, frac: 0, ups: [] };
   const sessions = eventsOf("training").filter((e) => e.skillId === sk.id);
@@ -248,11 +251,12 @@ function skillPage(main, p, sk) {
             h("span.tl-text", [e.minutes ? `${e.minutes} min` : "", { 1: "Tricky", 2: "OK", 3: "Great" }[e.mood] || "", counted.has(e.id) ? "" : "not counted (over 3 that day)"].filter(Boolean).join(" · ") || "Session")),
           h("span.vh", ", edit"))))) : h("p.small.muted", "No sessions yet.")),
     notForUsRow(p, sk),
-    h("p.note-line", em("💛"), " Short, happy sessions. Stop while it's still fun. Kind methods only."),
+    tips ? h("p.note-line.know-note", em("🧭"), ` For ${p.name}: ${tips.rewards} ${mins}-minute sessions.`)
+      : h("p.note-line", em("💛"), " Short, happy sessions. Stop while it's still fun. Kind methods only."),
     h("div.sticky-cta.sk-cta",
       pr.ready && pr.next
         ? h("button.btn.btn-blue.wide", { type: "button", "data-k": "self-check", onclick: () => selfCheck(p, sk, pr.next) }, `Level ${pr.next} check`)
-        : h("button.btn.btn-blue.wide", { type: "button", "data-k": "start-session", onclick: () => startSession(p, sk) }, em("⏱️"), ` Start · ${sk.minutes} min`)));
+        : h("button.btn.btn-blue.wide", { type: "button", "data-k": "start-session", onclick: () => startSession(p, mins === sk.minutes ? sk : { ...sk, minutes: mins }) }, em("⏱️"), ` Start · ${mins} min`)));
   loadClip(clipBox, soon, sk);
 }
 
