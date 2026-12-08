@@ -216,6 +216,9 @@ const CLEAN = {
       insurer: obj(r.insurer, { name: (v) => str(v, 120), policy: (v) => str(v, 80), renewal: date }),
       microchip: obj(r.microchip, { number: (v) => str(v, 40), registry: (v) => str(v, 120), checkedOn: date }),
       neutered: obj(r.neutered, { yes: (v) => (typeof v === "boolean" ? v : undefined), date }),
+      // v14 "Know your pet": what motivates them and how they are (owner's own answers). Short ids only.
+      traits: r.traits && typeof r.traits === "object" ? clean(Object.fromEntries(Object.entries(r.traits).filter(([k, v]) => id(k) && (id(v) || (Array.isArray(v) && v.every(id)))).slice(0, 20).map(([k, v]) => [k, Array.isArray(v) ? v.slice(0, 8) : v]))) : undefined,
+      traitsAt: num(r.traitsAt),
       lastSeason: date(r.lastSeason), icon: typeof r.icon === "string" && /^[^\x00-\x7F]{1,16}$/u.test(r.icon) ? r.icon : undefined,
       photoStyle: r.photoStyle === "cartoon" ? "cartoon" : undefined,
       placement: placementOf(r.placement), placedAt: num(r.placedAt),
