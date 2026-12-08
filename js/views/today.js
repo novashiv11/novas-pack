@@ -357,7 +357,7 @@ function dayComplete(p) {
         h("span.dd-tl", "This week"),
         h("span.dd-dots", { role: "img", "aria-label": `${ws.count} of 7 days this week` }, ws.week.map((d) => h(`span.dd-dot${d.on ? ".on" : ""}${d.today ? ".today" : ""}`, { "aria-hidden": "true" },
           h("i", "SMTWTFS"[parseDate(d.date).getDay()]), h("b", d.on ? "✓" : "")))),
-        h("b", ws.count >= 3 ? `${ws.count} days: week won 🏆` : `${ws.count} of 3 days wins the week`)),
+        h("b", ws.count >= 3 ? `${ws.count} days: week won 🏆` : `Week: ${ws.count} of 3 days`)),
       ws.sticker
         ? h("div.dd-tile.dd-sticker", h("span.dd-tl", "Today's sticker"), h("span.dd-se", { "aria-hidden": "true" }, ws.sticker.e), h("b", `Sticker ${ws.sticker.n} is yours`), h("span.dd-st", ws.sticker.t),
           h("span.dd-tmrw", h("i", { "aria-hidden": "true" }, "?"), "Tomorrow: ?"))

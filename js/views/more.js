@@ -141,6 +141,7 @@ export function more(main, arg) {
       row("🔒", "t-blue", "Privacy", "", "privacy.html", "m-privacy"),
       btnRow("🌧️", "t-tan", "If things feel heavy", "", heavy, "m-heavy"),
       S.content.SOURCES.length ? row("📚", "t-tan", "Where the info comes from", "", "#/more/sources", "m-sources") : null,
+      h("li", h("a.set-row", { href: "https://ig.me/m/novathehumanhandler", rel: "noopener", "data-k": "m-feedback" }, ...inner("💬", "t-blue", "Send feedback", "", "Ideas or bugs? DM Nova on Instagram"), chevron())),
       h("li", h("a.set-row", { href: "https://www.instagram.com/novathehumanhandler/", rel: "noopener" }, ...inner("📸", "t-gold", "Follow Nova on Instagram"), chevron()))),
     group("g-del", "Delete",
       sample ? h("li", h("button.set-row", { type: "button", "data-k": "m-adopt-sample", onclick: () => adoptSampleFlow(sample) }, ...inner("✨", "t-gold", `Make ${sample.name} mine (clear the examples)`), chevron())) : null,

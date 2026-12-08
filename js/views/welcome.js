@@ -8,16 +8,13 @@ import { h, put, em, toast, motionOK, uid, isoDate, buzz, resizePhoto } from "..
 import { eventSheet, unwellSheet, logPoop, logMeal, logEggs, logTreat, logWalk, logMed, SPECIES, PET_ICONS, speciesOf, saveError } from "../forms.js";
 import { NOVA, chevron } from "./parts.js";
 import { importForm } from "./more.js";
-import { inAppBanner, installCard } from "../install.js";
+import { inAppBanner } from "../install.js";
 import { trainingPicker, confetti } from "./gameui.js";
 import { ANCHORS } from "./doitnow.js";
 import { dayPreview, checklistOf, novaSay, timeOfDay } from "./today.js";
 import { sound } from "../sound.js";
 import * as ics from "../ics.js";
 
-function welcomeInstall() {
-  try { const c = installCard(); return c ? h("div.welcome-install", c) : null; } catch { return null; }
-}
 
 // ---------- Add my pet: one question per screen ----------
 // The answers live here (not in the page) so a redraw (coming back from the camera, say) doesn't lose them.

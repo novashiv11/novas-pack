@@ -10,7 +10,7 @@ import { stampsFor } from "../../data/adventures.js";
 import { S, pet, save, remove, refresh, realPets, UI } from "../state.js";
 import { h, put, em, uid, sheet, toast, motionOK, buzz, isoDate, todNow, skyLayer } from "../util.js";
 import { skillsFor } from "../logic.js";
-import { setLogHooks, eventSheet, saveError } from "../forms.js";
+import { setLogHooks, eventSheet, saveError, speciesOf } from "../forms.js";
 import * as G from "../game.js";
 import { NOVA } from "./parts.js";
 import { sound } from "../sound.js";
@@ -123,7 +123,7 @@ function achievementList(items, single = false) {
 function heroNova(size = 96, pet = null, ...under) {
   return h(`div.stage.ui-sky.mc-sky.tod-${todNow()}`, skyLayer(),
     h("div.mc-hero", h("div.mc-rays", { "aria-hidden": "true" }), pet && pet.photo ? h("img.disc.mc-nova", { src: pet.photo, alt: "", width: String(size), height: String(size) })
-      : pet && pet.icon ? h("span.disc.mc-nova.mc-emoji", { "aria-hidden": "true" }, pet.icon)
+      : pet && (pet.icon || !pet.sample) ? h("span.disc.mc-nova.mc-emoji", { "aria-hidden": "true" }, pet.icon || speciesOf(pet.species).emoji)
         : h("img.disc.mc-nova", { src: NOVA, alt: "", width: String(size), height: String(size) })),
     ...under);
 }
