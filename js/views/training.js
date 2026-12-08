@@ -207,7 +207,8 @@ function skillPage(main, p, sk) {
   const clipBox = h("div.clip", { hidden: true });
   const soon = h("p.clip-soon", h("img.disc", { src: NOVA, alt: "", width: "32", height: "32" }), h("span", h("b", "Clip coming soon."), " Nova is rehearsing."));
   const lastCheck = S.skillChecks.filter((c) => c.petId === p.id && c.skillId === sk.id && c.level === pr.level)[0];
-  const need = pr.need - LEVEL_REQ[pr.level], got = Math.min(pr.sessions, pr.need) - LEVEL_REQ[pr.level];
+  // Sessions towards the next level, counted the same way as the game (a placed level counts as done).
+  const need = pr.need - LEVEL_REQ[pr.level], got = Math.max(0, Math.min(need, need - pr.toGo));
   const goal = !pr.next ? "Top level. Keep it fresh in new places."
     : `Level ${pr.level} → ${pr.next} · ${got} of ${need} sessions${pr.ready ? " ✓" : pr.needDay ? " · one more practice day" : ""}`;
   put(main,

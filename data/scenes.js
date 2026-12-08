@@ -181,9 +181,9 @@ export const SCENES = {
   // ---------- Advanced (v10) ----------
   heel: [
     { bg: "room", parts: [{ t: "person", x: 52, arm: "down", hold: "treat", hair: 1 }, { t: "ring", x: 57, y: 62, r: 9 }, { t: "dog", v: "stand", x: 124, s: 1.2, flip: true, look: "up" }, { t: "label", text: "by your leg", x: 104, y: 16 }] },
-    { bg: "room", parts: [{ t: "person", x: 66, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "stand", x: 54, s: 1.2, look: "up", mouth: "open" }, { t: "bubble", text: "yes!", x: 120, y: 26, c: "gold", to: [84, 54] }, { t: "spark", x: 134, y: 58 }] },
-    { bg: "room", parts: [{ t: "person", v: "walk", x: 76, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "walk", x: 64, s: 1.2, look: "up" }, { t: "arrow", from: [56, 96], to: [104, 96], c: "gold" }, { t: "label", text: "1 step", x: 130, y: 20 }] },
-    { bg: "grass", parts: [{ t: "person", v: "walk", x: 76, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "walk", x: 64, s: 1.2, look: "up", mouth: "open" }, { t: "tally", x: 128, y: 18, n: 3, s: 1.3 }, { t: "check", x: 140, y: 46 }] },
+    { bg: "room", parts: [{ t: "person", x: 80, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "stand", x: 32, s: 1.2, look: "up", mouth: "open" }, { t: "bubble", text: "yes!", x: 120, y: 26, c: "gold", to: [84, 54] }, { t: "spark", x: 134, y: 58 }] },
+    { bg: "room", parts: [{ t: "person", v: "walk", x: 88, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "walk", x: 40, s: 1.2, look: "up" }, { t: "arrow", from: [30, 100], to: [110, 100], c: "gold" }, { t: "label", text: "1 step", x: 130, y: 20 }] },
+    { bg: "grass", parts: [{ t: "person", v: "walk", x: 88, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "walk", x: 40, s: 1.2, look: "up", mouth: "open" }, { t: "tally", x: 128, y: 18, n: 3, s: 1.3 }, { t: "check", x: 140, y: 46 }] },
   ],
   "distance-down": [
     { bg: "room", parts: [{ t: "mat", x: 98, y: 92, s: 1.5 }, { t: "dog", v: "down", x: 100, y: 88, s: 1.3, flip: true }, { t: "person", x: 50, arm: "low", hold: "treat", hair: 1 }, { t: "bubble", text: "down", x: 46, y: 16, c: "gold", to: [52, 30] }] },

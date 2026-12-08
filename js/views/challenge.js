@@ -174,8 +174,8 @@ export function challengeCard(p, sk, level) {
         h("div.ch-btns",
           h("a.btn.btn-blue.ch-start", { href: `#/train/${encodeURIComponent(sk.id)}/start`, "data-k": "ch-start", onclick: () => { UI.challenge = { skillId: sk.id, text: pal(challengeText(c, level, easy)), notes: notes.map(pal), at: Date.now() }; } }, em("⏱️"), " Start"),
           h("button.btn.btn-line.ch-roll", { type: "button", "data-k": "ch-roll", onclick: roll }, em("🎲"), " New one")),
-        easy ? h("button.linkish.ch-easy", { type: "button", "data-k": "ch-harder", onclick: async () => { await remember(p, sk, { id: c.id, easy: false }); draw("ch-harder"); } }, "Ready for the full version?")
-          : h("button.linkish.ch-easy", { type: "button", "data-k": "ch-easier", onclick: async () => { await remember(p, sk, { id: c.id, easy: true }); draw("ch-easier"); } }, "Too hard? Make it easier"));
+        easy ? h("button.linkish.ch-easy", { type: "button", "data-k": "ch-harder", onclick: async () => { await remember(p, sk, { id: c.id, easy: false }); draw("ch-easier"); } }, "Ready for the full version?")
+          : h("button.linkish.ch-easy", { type: "button", "data-k": "ch-easier", onclick: async () => { await remember(p, sk, { id: c.id, easy: true }); draw("ch-harder"); } }, "Too hard? Make it easier"));
     }
     if (focus) {
       const el = box.querySelector(`[data-k="${focus}"]`) || box.querySelector('[data-k="ch-roll"]');
