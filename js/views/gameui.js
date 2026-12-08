@@ -14,6 +14,7 @@ import { setLogHooks, eventSheet, saveError, speciesOf } from "../forms.js";
 import * as G from "../game.js";
 import { NOVA } from "./parts.js";
 import { sound } from "../sound.js";
+import * as KNOW from "./know.js";
 
 // ---------- derived game state (cached until the next change or a new day) ----------
 export function ctxFor(p) {
@@ -366,6 +367,8 @@ const fmtClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `
 /** The session timer: counts down the skill's minutes, then "How did it go? 😕 🙂 🤩". Closing it logs nothing. */
 /** The session timer. opts.seconds = 60 gives the 1-minute win (spec v3): first step shown, ends by itself. */
 export function startSession(p, sk, { seconds } = {}) {
+  // Know your pet: never longer than the plan's session length (the timer, Train card and skill page agree).
+  try { const t = p && p.traits ? KNOW.traitTips(p) : null; if (t && sk && sk.minutes > t.minutes) sk = { ...sk, minutes: Math.max(1, t.minutes) }; } catch { /* plan is optional */ }
   const one = !!seconds;
   const total = one ? seconds * 1000 : Math.max(1, sk.minutes || 5) * 60000;
   const a = gameOf(p);

@@ -470,7 +470,7 @@ function afterLog(ev, label, weekBefore, extra = "") {
   sound("tick");
   const t = TYPES[ev.type] || {};
   const what = label || t.label || "That";
-  let msg = `${t.emoji ? `${t.emoji} ` : ""}${what[0].toUpperCase()}${what.slice(1)} logged.${extra}`;
+  let msg = `${t.emoji ? `${t.emoji} ` : ""}${what[0].toUpperCase()}${what.slice(1)} ✓${extra}`; // short, so it fits one line on small phones
   if (weekBefore && !weekBefore.thisWeek) {
     const st = weeklyStreak(eventsOf("training", ev.petId).map((e) => e.at));
     if (st.thisWeek) { UI.weekPulse = isoWeek(ev.at); msg = `Week ${st.weeks}. Acceptable.${extra}`; }
