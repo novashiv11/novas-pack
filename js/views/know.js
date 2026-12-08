@@ -10,6 +10,7 @@ import { subBar, NOVA } from "./parts.js";
 import { skillsFor } from "../logic.js";
 import { skillName } from "./gameui.js";
 import { saveError } from "../forms.js";
+import { skillEmoji } from "./training.js";
 
 const LOVES = [
   ["food", "🍖", "Food"], ["toys", "🧸", "Toys"], ["tug", "🪢", "Tug"], ["ball", "🎾", "Ball"],
@@ -211,7 +212,7 @@ export function knowPet(main) {
       h("h1.lc2-q", { id: "kn-h", tabindex: "-1" }, `${row.name}'s starter plan`),
       h("div.kn-box", h("h2.kn-h", "Best rewards"), h("p", g.rewards)),
       h("div.kn-box", h("h2.kn-h", "Session length"), h("p", `${g.minutes} minute${g.minutes === 1 ? "" : "s"} at a time. Stop while they still want more.`)),
-      g.startSkills.length ? h("div.kn-box", h("h2.kn-h", "Start with"), h("ul.kn-skills", g.startSkills.map((id) => h("li", h("a.kn-skill", { href: `#/train/${id}`, "data-k": `kn-go-${id}` }, h("span", { "aria-hidden": "true" }, SKILL_E[id] || (byId[id] && byId[id].emoji) || "⭐"), h("b", skillName(byId[id])), h("span.kn-arrow", { "aria-hidden": "true" }, "›")))))) : null,
+      g.startSkills.length ? h("div.kn-box", h("h2.kn-h", "Start with"), h("ul.kn-skills", g.startSkills.map((id) => h("li", h("a.kn-skill", { href: `#/train/${id}`, "data-k": `kn-go-${id}` }, h("span", { "aria-hidden": "true" }, SKILL_E[id] || skillEmoji(id)), h("b", skillName(byId[id])), h("span.kn-arrow", { "aria-hidden": "true" }, "›")))))) : null,
       g.tips.length ? h("div.kn-box", h("h2.kn-h", "Kind tips"), g.tips.map((x) => h("p", x))) : null,
       h("p.small.muted", "This is a snapshot of today, not a label. It can change, and you can redo it any time. No XP for answers."),
       h("a.btn.btn-blue.wide", { href: "#/home", "data-k": "kn-home" }, "Go to Home"),

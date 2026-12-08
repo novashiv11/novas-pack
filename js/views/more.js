@@ -99,6 +99,7 @@ export function more(main, arg) {
       h("div.row-btns.left", h("button.btn.btn-blue.sm", { type: "button", onclick: () => UI.applyUpdate() }, "Update now"))) : null,
     hero(p),
     a ? group("g-lvl", "Level up",
+      p && !p.sample ? row("🧭", "t-blue", "Know your pet", p.traits ? "Update" : "1 min", "#/know", "m-know") : null,
       p ? btnRow("🗓️", "t-blue", "This week", "Recap", () => recapSheet(p, 0), "m-recap") : null,
       row("📸", "t-tan", "Memories", memoryCount(p), "#/more/memories", "m-memories"),
       row("🍪", "t-gold", "Nova's treat jar", "Stickers", "#/more/jar", "m-jar"),

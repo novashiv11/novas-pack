@@ -19,6 +19,7 @@ const KIND = {
   // v11: cats and rabbits (indoor-friendly challenges only, see INDOOR_ONLY)
   "cat-target": "cue", "cat-come": "cue", "cat-sit": "hold", "cat-high-five": "cue",
   "rabbit-come": "cue", "rabbit-target": "cue", "rabbit-carrier": "care",
+  "back-up": "cue", "leg-weave": "cue", "go-round": "cue", "whistle-recall": "move", "polite-passing": "social", "cafe-settle": "hold",
 };
 // Small pets and cats: no outdoor, jogging or ball-bouncing challenges.
 const INDOOR_ONLY = /^(cat|rabbit)-/;
@@ -32,6 +33,8 @@ const SAFE = {
   "roll-over": "Soft surface only. Stop if your dog seems stiff or sore.",
   recall: "Outdoors, use a long line or a safely enclosed space.",
   "look-at-that": "Stay far enough away that your dog still takes treats.",
+  "whistle-recall": "Only in a safe, enclosed space or on a long line.",
+  "polite-passing": "Keep enough distance that your dog still takes treats.",
 };
 // Some notes only matter for some challenges (the recall one is about going outdoors; the long-line challenge has its own).
 const SAFE_IF = { recall: (c) => c.id === "dx-out" };

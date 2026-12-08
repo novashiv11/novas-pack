@@ -5,6 +5,7 @@
 
 import { quizSkills } from "./placement.js";
 import { challengeCard } from "./challenge.js";
+import { traitTips } from "./know.js";
 import { S, pet, eventsOf, save, remove, setSetting } from "../state.js";
 import { h, put, em, weeklyStreak, motionOK, fmtDay, fmtTime, toast, confirmBox, sheet, inIreland } from "../util.js";
 import { skillsFor, progressOf } from "../logic.js";
@@ -21,6 +22,7 @@ const GROUP_EM = { Foundation: "🌱", "Next steps": "🪜", Fun: "🎉", Advanc
 const SKILL_EM = { recall: "📣", "loose-lead": "🦮", settle: "🛏️", greetings: "🤝", "leave-it": "✋", "wait-doors": "🚪", handling: "🖐️", "trick-spin": "🌀", muzzle: "🐕",
   "toilet-training": "🚽", "alone-time": "🏠", "cat-carrier": "🧳", "cat-handling": "🐾", sit: "🪑", down: "⬇️", stay: "🛑", "check-in": "👀", "drop-it": "🎾", "look-at-that": "🔭", "talk-buttons": "💬",
   heel: "🎖️", "distance-down": "📡", "emergency-stop": "🛑", place: "🛏️", "find-it": "👃", "roll-over": "🌀",
+  "back-up": "↩️", "leg-weave": "♾️", "go-round": "🔶", "whistle-recall": "🔔", "polite-passing": "🤝", "cafe-settle": "☕",
   "cat-target": "👆", "cat-come": "🔔", "cat-sit": "🪑", "cat-high-five": "🙌", "rabbit-come": "🐇", "rabbit-target": "🥢", "rabbit-carrier": "🧳" };
 export const skillEmoji = (id) => SKILL_EM[id] || "⭐";
 // Winding path: each node sits this many % left (-) or right (+) of the centre.
@@ -60,7 +62,7 @@ export function training(main, arg, sub) {
   const curId = q && !q.done && ordered.some((s) => s.id === q.skillId) ? q.skillId
     : (ordered.find((s) => ((a.progress[s.id] || {}).level || 0) < 3) || ordered[0] || {}).id;
   put(main, sampleStrip(p),
-    pageHead("Train"), trainNav("skills"), levelStrip(p, a),
+    pageHead("Train"), trainNav("skills"), levelStrip(p, a), knowLine(p),
     skills.length ? null : novaSay(`Skills for ${kindOf(p)} are coming. Stamps and lessons are open now.`, "think"));
   if (!skills.length) {
     put(main, h("div.card.soon-card",
@@ -96,6 +98,14 @@ export function training(main, arg, sub) {
     h("p.small", "Every 4 weeks of practice earns a grace week (up to 2)."),
     h("p.small", "💛 Kind methods only: treats, toys and praise. No shouting, no shock, prong or choke collars."),
     !p.sample && quizSkills(p).length ? h("a.text-link", { href: "#/placement", "data-k": "lc-redo" }, p.placement ? "Redo the level check" : "Take the level check") : null));
+}
+
+/** "Know your pet": a 1-minute evaluation link, or (once answered) one line of personal tips. */
+function knowLine(p) {
+  if (!p || p.sample) return null;
+  const t = p.traits ? traitTips(p) : null;
+  return h("a.know-line", { href: "#/know", "data-k": "know-open" }, h("span.know-e", { "aria-hidden": "true" }, "🧭"),
+    h("span.know-t", h("b", t ? `${p.name}'s plan · ${t.minutes}-min sessions` : `Get to know ${p.name}`), h("span", t ? t.rewards : "1 minute: what they love, how they learn")), chevron());
 }
 
 /** The partner's level at the top of the path: "Bran · Level 3 · 40 XP to next", with a gold bar (XP is a reward). */

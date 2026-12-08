@@ -2,7 +2,7 @@
 
 The **co-captain** (Claude, the main session) updates this file after every step and commits it, so no work is lost when a session stops or hits a usage limit. The full backlog is in `docs/crq.md` and decisions are in `docs/decisions.md`.
 
-**Last updated:** 7 Dec 2026 (v13: less text, more doing).
+**Last updated:** 8 Dec 2026 (v14 pro pass + Know your pet live).
 
 ## How we never lose work
 1. Every request from Shiv goes into `docs/crq.md` first, with an ID, before any work starts.
@@ -37,6 +37,8 @@ The **co-captain** (Claude, the main session) updates this file after every step
 | v12 (7 Nov) | "📸 Today's story" on Today: real logs become a Story card ("Day 4 of Heel", today's photo, walk/training minutes) plus caption with @novathehumanhandler. No XP for sharing |
 | v12.2 (27 Nov) | Security check before sharing the link. No secrets or keys in files or history; the workflow runs only on Shiv's pushes; all text is rendered as text (no HTML injection); backup import accepts only safe image data. Added a Content-Security-Policy to the app and Pack Card. Fix: walk/play/training photos are now kept in backups |
 | v13 (7 Dec) | Less text: compact Today hero (photo left, half the height, list visible), no "+" circles on rows, one-pet top bar shows just the photo; Train quest is one row (skill, minutes, Start), Nova bubble and level-check banner only for new pets; fixed a double-transition console error |
+| v13.x (7 Dec) | Copy diet (18 longest strings), phone ergonomics (16px fields, keyboard resize, no tap delay, no pull-to-refresh), Home + moved into Today header |
+| v14 (8 Dec) | Pro pass from the designer audit (docs/v14-pro-audit.md) by 4 builders: tap circles on Today rows, real hero fact, slim Home (117 words) and Welcome; Train folds, one-block skill page, Coach honesty fix; Health 338→134 words, Unwell 1,348→283 (vet-first kept), Mission shows your pet + real progress; 6 more Advanced dog skills (back up, leg weave, go round, whistle recall, calm passing, café settle); "Know your pet" evaluation (#/know) with rewards, session length, start skills and kind tips |
 
 Tests: 27 game tests pass; smoke runs at 320 px light and 390 px dark with no errors, no sideways scroll and no small targets.
 
