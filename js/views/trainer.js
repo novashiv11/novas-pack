@@ -38,6 +38,7 @@ export function trainer(main, arg) {
   const P = tr.parts;
   const curId = (lessons.find((l) => !done.has(l.id)) || {}).id;
   const rIdx = RANKS.findIndex((r) => r.id === tr.rank.id);
+  const COACH = RANKS.find((r) => r.id === "coach");
   put(main,
     pageHead("Academy"), trainNav("academy"),
     sampleStrip(p),
@@ -61,11 +62,12 @@ export function trainer(main, arg) {
       h("div.ac-head",
         h("div", h("h2.sec-title", { id: "ac-h" }, "Academy"), h("p.small.muted", `${doneHere} of ${lessons.length} done`)),
         h("span.ac-ring", { "aria-hidden": "true", style: `--p:${lessons.length ? Math.round((doneHere / lessons.length) * 100) : 0}` }, h("span", `${doneHere}/${lessons.length}`))),
-      novaSay(`1 to 2 minutes each, reward-based, with sources. Pass the ${(lessons[0] && lessons[0].check.length) || 2}-question check for +${XP.lesson} XP, once.`),
+      h("p.small.muted", `2-min lessons · +${XP.lesson} XP each`),
       h("ul.lesson-list.ls-path", lessons.map((l, i) => h(`li${done.has(l.id) ? ".done" : ""}`,h(`a.lesson-row.ls7${done.has(l.id) ? ".done" : ""}${l.id === curId ? ".cur" : ""}`, { href: `#/trainer/${encodeURIComponent(l.id)}`, "data-k": `ls-${l.id}` },
         ringIcon(done.has(l.id) ? "✅" : l.emoji, done.has(l.id) ? 100 : 0, "ls-em"),
         h("span.ls-body", h("span.ls-title", `${i + 1}. ${l.title}`), h("span.ls-meta", done.has(l.id) ? "Done" : `${l.minutes} min · +${XP.lesson} XP`)),
         l.id === curId ? h("span.ls-go", "Start") : chevron()))))),
+    h("details.more-box.numbers", h("summary", { "data-k": "see-numbers" }, "See your numbers"),
     h("section.sec", { "aria-labelledby": "xp-h" },
       h("h2.sec-title", { id: "xp-h" }, "Where your XP came from"),
       h("table.xp-table", h("tbody",
@@ -75,8 +77,8 @@ export function trainer(main, arg) {
         row("Academy lessons", `+${XP.lesson} once each`, P.lessons),
         row("Weekly quests", `+${XP.quest} each`, P.quests))),
       h("p.small.muted", "XP comes only from real things you logged. Never from opens or shares.")),
-    curveSection(p),
-    isCoach ? goPro() : h("p.note-line", em("🎓"), " At Coach rank (1,000 XP), Nova shows how people get qualified to train other people's dogs for real."),
+    curveSection(p)),
+    isCoach ? goPro() : h("p.note-line", em("🎓"), ` At Coach rank (${COACH.xp.toLocaleString()} XP + ${COACH.lessons} lessons): how pros qualify.`),
     nameForm());
 }
 

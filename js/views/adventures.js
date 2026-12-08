@@ -21,10 +21,9 @@ export function adventures(main) {
   put(main,
     sampleStrip(p),
     pageHead("Adventures"), trainNav("adv"),
-    novaSay(dog ? `${earned.size} of ${stamps.length} stamps. The world is big. Let's sniff it.` : `${earned.size} of ${stamps.length} stamps. Small brave firsts count.`, earned.size ? "proud" : ""),
     h("section.alb-cover", { "aria-label": "Adventure Book progress" },
       h("span.alb-emoji", { "aria-hidden": "true" }, "📖"),
-      h("div.alb-text", h("h2", "Adventure Book"), h("p.small", h("b", String(earned.size)), ` of ${stamps.length} stickers collected`), bar(earned.size, stamps.length, "gold"))),
+      h("div.alb-text", h("h2", "Adventure Book"), h("p.small", h("b", String(earned.size)), ` of ${stamps.length} stamps`), bar(earned.size, stamps.length, "gold"))),
     dog ? walkCard(p, a) : null,
     sets.map((set) => {
       const list = stamps.filter((s) => s.set === set.id);

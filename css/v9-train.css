@@ -241,3 +241,16 @@ body:has(.lp) .tabbar,body:has(.lp) .fab{display:none}
 .ch-text{animation:ch-pop .35s var(--spring)}
 @keyframes ch-pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.ch-text{animation:none}.ch-btns .btn,.ch-roll{transition:none}}
+
+/* v14 P2 */
+.pth-fold{margin:8px 0;border-radius:16px;background:var(--card,#fff);border:1px solid rgba(0,0,0,.08)}
+.pth-fold>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;cursor:pointer;list-style:none;font-weight:600}
+.pth-fold>summary::-webkit-details-marker{display:none}
+.pth-fold .pf-t{flex:1}.pth-fold .pf-n{color:var(--muted,#5C544B)}
+.pth-fold[open]>summary{border-bottom:1px solid rgba(0,0,0,.08)}
+.how-levels>summary{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-weight:700;color:var(--spruce);cursor:pointer;list-style:none;border:1.5px solid var(--spruce)}
+.how-levels>summary::-webkit-details-marker{display:none}
+.wk-fold>summary,.numbers>summary{min-height:44px;display:flex;align-items:center}
+.sk-log{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.sk-log .linkish{min-height:44px}
+@media (prefers-color-scheme:dark){.pth-fold{background:#1d1a16;border-color:rgba(255,255,255,.12)}}

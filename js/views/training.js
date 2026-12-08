@@ -25,7 +25,7 @@ const SKILL_EM = { recall: "📣", "loose-lead": "🦮", settle: "🛏️", gree
 export const skillEmoji = (id) => SKILL_EM[id] || "⭐";
 // Winding path: each node sits this many % left (-) or right (+) of the centre.
 const WIND = [0, 16, 26, 16, 0, -16, -26, -16];
-const ROW = 144, PAD = 36; // px per node row, and room above the first node for its "Start" tip
+const ROW = 124, PAD = 36; // px per node row, and room above the first node for its "Start" tip
 
 /** "chickens", "horses", "birds" for the coming-soon wording (the species label is singular for most). */
 const kindOf = (p) => ({ chicken: "chickens", horse: "horses", bird: "birds", rabbit: "rabbits", cat: "cats", dog: "dogs" }[p.species] || "your kind of pet");
@@ -89,8 +89,9 @@ export function training(main, arg, sub) {
   }
   const other = skills.filter((s) => !GROUPS.includes(s.level));
   if (other.length) put(main, pathSection("More", ++secN, other, a, curId));
-  put(main, skills.length ? streakCard(p) : null, weekly(p, a));
-  put(main, h("details.fold.how-levels", h("summary", "How levels work"),
+  put(main, h("details.fold.wk-fold", h("summary", "Practice weeks and quests"), skills.length ? streakCard(p) : null, weekly(p, a)));
+  put(main, h("details.fold.how-levels", h("summary", { "aria-label": "How levels work" }, "?"),
+    h("p.small", h("b", "How levels work")),
     h("p.small", `Levels need ${LEVEL_REQ.slice(1).join(", ")} sessions, each with a self-check at a harder place: home, garden, street, park (or, for skills like stay and alone time, a little longer each time). Up to ${CAPS.sessions} sessions per skill, and ${CAPS.sessionsPerDay} in total, count each day.`),
     h("p.small", "Every 4 weeks of practice earns a grace week (up to 2)."),
     h("p.small", "💛 Kind methods only: treats, toys and praise. No shouting, no shock, prong or choke collars."),
@@ -109,14 +110,22 @@ function levelStrip(p, a) {
 
 /** One section of the path: a banner (what it is, how far you are) and the winding nodes. */
 function pathSection(g, n, list, a, curId) {
+  const open = list.some((s) => s.id === curId);
+  const cut = Math.max(2, list.findIndex((s) => s.id === curId) + 2);
   const id = `lv-${g.replace(/\s/g, "-")}`;
   const gold = list.filter((s) => ((a.progress[s.id] || {}).level || 0) >= 3).length;
+  const done = list.filter((s) => ((a.progress[s.id] || {}).level || 0) >= 1).length;
+  if (!open) return h("details.pth-sec.pth-fold", { "aria-label": g },
+    h("summary", { "data-k": `sec-${id}` }, h("span.pf-t", `Section ${n} · ${g}`), h("span.pf-n", `${done}/${list.length}`), chevron()),
+    pathOf(list.map((s) => skillNode(s, a.progress[s.id], false))));
   return h("section.pth-sec", { "aria-labelledby": id },
     h(`header.pth-banner.g${n}`,
       h("div.pb-text", h("p.pb-eyebrow", `Section ${n}`), h("h2", { id }, g), h("p.pb-sub", BLURB[g] || "More to explore")),
       h("div.pb-stat", h("span.pb-medal", em(GROUP_EM[g] || "⭐")), h("span.pb-n", `${gold}/${list.length}`), h("span.vh", " skills at level 3 or more")),
       h("div.pb-bar", { "aria-hidden": "true" }, h("span", { style: { width: `${Math.round((gold / list.length) * 100)}%` } }))),
-    pathOf(list.map((s) => skillNode(s, a.progress[s.id], s.id === curId))));
+    pathOf(list.slice(0, cut).map((s) => skillNode(s, a.progress[s.id], s.id === curId))),
+    list.length > cut ? h("details.fold.pth-more", h("summary", { "data-k": `more-${id}` }, `${list.length - cut} more skills`),
+      pathOf(list.slice(cut).map((s) => skillNode(s, a.progress[s.id], false)))) : null);
 }
 
 function skillNode(s, pr, cur) {
@@ -185,10 +194,9 @@ function skillPage(main, p, sk) {
   const clipBox = h("div.clip", { hidden: true });
   const soon = h("p.clip-soon", h("img.disc", { src: NOVA, alt: "", width: "32", height: "32" }), h("span", h("b", "Clip coming soon."), " Nova is rehearsing."));
   const lastCheck = S.skillChecks.filter((c) => c.petId === p.id && c.skillId === sk.id && c.level === pr.level)[0];
+  const need = pr.need - LEVEL_REQ[pr.level], got = Math.min(pr.sessions, pr.need) - LEVEL_REQ[pr.level];
   const goal = !pr.next ? "Top level. Keep it fresh in new places."
-    : pr.ready ? `Level ${pr.level} → ${pr.next}: ready for the self-check`
-      : pr.needDay ? `Level ${pr.level} → ${pr.next}: one more practice day`
-        : `Level ${pr.level} → ${pr.next}: ${pr.toGo} more session${pr.toGo === 1 ? "" : "s"}`;
+    : `Level ${pr.level} → ${pr.next} · ${got} of ${need} sessions${pr.ready ? " ✓" : pr.needDay ? " · one more practice day" : ""}`;
   put(main,
     subBar(sk.title, "#/train", "Back to all skills"),
     sampleStrip(p),
@@ -202,14 +210,11 @@ function skillPage(main, p, sk) {
           pips(pr.level))),
       pr.next ? [
         h("p.sk-goal", goal),
-        bar(Math.min(pr.sessions, pr.need) - LEVEL_REQ[pr.level], pr.need - LEVEL_REQ[pr.level], "gold"),
-        h("p.small.muted", `${pr.sessions} counted session${pr.sessions === 1 ? "" : "s"} · level ${pr.next} needs ${LEVEL_REQ[pr.next]}, and it works ${placeFor(sk.id, pr.next).where}.`),
-        pr.ready ? h("div.ready-box",
-          h("p", h("b", `Ready for level ${pr.next}?`), " One honest question first."),
-          h("button.btn.btn-gold", { type: "button", "data-k": "self-check", onclick: () => selfCheck(p, sk, pr.next) }, `Level ${pr.next} self-check`)) : null,
+        bar(got, need, "gold"),
       ] : h("p.sk-goal", goal)),
     h("div.sk-log",
-      h("button.btn.btn-line.sm", { type: "button", "data-k": "log-skill", onclick: () => logSession(p, sk, { minutes: sk.minutes }) }, "Already did one? Log it"),
+      h("button.linkish", { type: "button", "data-k": "log-skill", onclick: () => logSession(p, sk, { minutes: sk.minutes }) }, "Log a past session"),
+      pr.ready ? h("button.linkish", { type: "button", "data-k": "start-session", onclick: () => startSession(p, sk) }, `Start ${sk.minutes} min instead`) : null,
       lastCheck ? moreBtn(`${sk.title} level`, [[`Undo the level ${pr.level} check`, () => undoCheck(p, sk, pr.level, lastCheck)]]) : null,
       h("p.small.muted", `Today: ${today} of ${CAPS.sessions} counted sessions for this skill.`)),
     challengeCard(p, sk, pr.level),
@@ -231,11 +236,13 @@ function skillPage(main, p, sk) {
           h("span.tl-dot", { "aria-hidden": "true" }, { 1: "😕", 2: "🙂", 3: "🤩" }[e.mood] || "🎓"),
           h("span.tl-body", h("span.tl-time", `${fmtDay(e.at)}, ${fmtTime(e.at)}`),
             h("span.tl-text", [e.minutes ? `${e.minutes} min` : "", { 1: "Tricky", 2: "OK", 3: "Great" }[e.mood] || "", counted.has(e.id) ? "" : "not counted (over 3 that day)"].filter(Boolean).join(" · ") || "Session")),
-          h("span.vh", ", edit"))))) : novaSay("No sessions yet. The first one is the hardest. Five minutes.", "sleepy")),
+          h("span.vh", ", edit"))))) : h("p.small.muted", "No sessions yet.")),
     notForUsRow(p, sk),
     h("p.note-line", em("💛"), " Short, happy sessions. Stop while it's still fun. Kind methods only."),
     h("div.sticky-cta.sk-cta",
-      h("button.btn.btn-blue.wide", { type: "button", "data-k": "start-session", onclick: () => startSession(p, sk) }, em("⏱️"), ` Start ${sk.minutes}-minute session`)));
+      pr.ready && pr.next
+        ? h("button.btn.btn-blue.wide", { type: "button", "data-k": "self-check", onclick: () => selfCheck(p, sk, pr.next) }, `Level ${pr.next} check`)
+        : h("button.btn.btn-blue.wide", { type: "button", "data-k": "start-session", onclick: () => startSession(p, sk) }, em("⏱️"), ` Start · ${sk.minutes} min`)));
   loadClip(clipBox, soon, sk);
 }
 
