@@ -68,7 +68,7 @@ function timeline(days, { past = false } = {}) {
   const shown = days.filter((d) => { const k = isoDate(d); return hasLine(k) || dayDone(k); }).reverse();
   if (!shown.length) {
     if (past) return null;
-    return h("div.jr-empty", novaFace(40), h("p", "Nothing this week yet. One line is plenty."));
+    return h("div.jr-empty", h("p", "Nothing this week yet. One line is plenty."));
   }
   return h("ol.jr-feed", shown.map((d) => {
     const key = isoDate(d);
@@ -134,14 +134,14 @@ export function journal(main) {
     h("section.jr-week", { "aria-labelledby": "jw-h" },
       h("div.sec-row", h("h2.sec-title", { id: "jw-h" }, "This week"), h("span.pill", `${on} of 7 days`)),
       weekDots(all),
-      h("div.jr-nova", novaFace(36), h("div.jb.jb-nova", h("p", h("b", "This week you… "), sum ? `${sum}.` : "…are just getting started. Today counts."))),
+      h("div.jr-nova", h("div.jb.jb-nova", h("p", h("b", "This week you… "), sum ? `${sum}.` : "…are just getting started. Today counts."))),
       timeline(weekDays(a0, a1, true))),
     past.length ? h("section.sec", { "aria-labelledby": "jp-h" },
       h("h2.sec-title", { id: "jp-h" }, "Earlier weeks"),
       past.map((w) => h("details.jr-fold",
         h("summary", h("span", `Week of ${new Date(w.b0).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`),
           h("span.small.muted", w.lines ? `${w.lines} line${w.lines === 1 ? "" : "s"}` : "")),
-        w.s ? h("div.jr-nova", novaFace(32), h("div.jb.jb-nova", h("p", `You ${w.s}.`))) : null,
+        w.s ? h("div.jr-nova", h("div.jb.jb-nova", h("p", `You ${w.s}.`))) : null,
         timeline(w.days, { past: true })))) : null,
     h("p.note-line", em("💛"), " Effort, not perfection. A missed day is just a day. Welcome back whenever."),
     h("p.small", h("button.linkish", { type: "button", "data-k": "jr-heavy", onclick: heavy }, "If things feel heavy, talking helps →")));
