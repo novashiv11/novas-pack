@@ -202,3 +202,40 @@
   .ready-item label{grid-template-columns:34px minmax(0,1fr);gap:8px}
   .ready-e{width:34px;height:34px;font-size:1.1rem}
 }
+
+/* ===== v14 P1: the tap you can see, one next outline, fewer pills (screen-scoped) ===== */
+.td .td-row{grid-template-columns:64px minmax(0,1fr) 44px}
+.td .td-check{justify-self:end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--hair-strong,var(--muted));background:var(--surface);color:transparent;font:800 1.2rem/1 var(--f-display);transition:background .18s,border-color .18s}
+.td .td-check.on{background:var(--cat);border-color:var(--cat);color:var(--on-cat,#fff)}
+.td .td-check.multi{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:auto;min-width:44px;height:44px;border:0;background:none}
+.td .td-check.multi i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--hair-strong,var(--muted));font:800 .8rem/1 var(--f-display);font-style:normal;color:transparent}
+.td .td-check.multi i.on{background:var(--cat);border-color:var(--cat);color:var(--on-cat,#fff)}
+.td .td-row.just .td-check.on{animation:v14-tick .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes v14-tick{0%{transform:scale(.6)}100%{transform:scale(1)}}
+/* the next row: a plain 2px outline, no pill, no pulse */
+.td .td-row.next{outline:2px solid var(--spruce);outline-offset:-2px;animation:none}
+.td .td-row.done{background:var(--surface);border:0;box-shadow:var(--elev)}
+.td .td-row.done .td-e{background:var(--cat);color:var(--on-cat,#fff)}
+/* "+5 XP" sits inside its own row now, not over the one above */
+.td .td-pop{top:6px;left:auto;right:64px;transform:none;animation:td-pop-still 1.8s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.td .td-check,.td .td-row.just .td-check.on{transition:none;animation:none}}
+.td-sec-btns .btn-blue.sm{min-height:44px}
+/* hero fact + day complete */
+.dd-tmrw{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--muted);font:700 var(--t14,.875rem) var(--f-display)}
+.dd-tmrw i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sunk);color:var(--muted);font-style:normal;opacity:.7}
+/* the "+" sheet: the top 3 big, the rest small */
+.ls-big .ls-tile{min-height:104px}
+.ls-small{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ls-small .ls-tile{min-height:72px;padding:8px 2px;gap:2px}
+.ls-small .ls-e{font-size:1.25rem}
+.ls-small .ls-tile b{font-size:var(--t12,.75rem)}
+.ls-small .ls-ago{display:none}
+/* top bar: avatar + name for the one pet, one level pill */
+.switcher:not(.multi) .pet-chip[aria-pressed="true"]{width:auto;padding:0 12px 0 4px;justify-content:flex-start;border-radius:999px}
+.switcher:not(.multi) .pet-chip[aria-pressed="true"] .pet-chip-name{position:static;width:auto;height:auto;overflow:hidden;clip:auto;max-width:6em;text-overflow:ellipsis}
+.stat-pill[data-k="pill-level"]{padding:0 10px}
+/* welcome: mascot, headline, two buttons, small links */
+.welcome .wel-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px;margin:12px 0 0;font-size:var(--t14,.875rem)}
+.welcome .wel-links a,.welcome .wel-links summary{display:inline-flex;align-items:center;min-height:44px;color:var(--spruce);font-weight:600;text-decoration:none;cursor:pointer}
+.welcome .wel-links details{flex:1 1 100%;text-align:center}
+.welcome .wel-links details[open]{text-align:left}

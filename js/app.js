@@ -177,7 +177,7 @@ function drawChrome(name) {
       switcher.append(h("button.pet-chip", { type: "button", "aria-pressed": String(on), onclick: () => switchTo(x.id) },
         avatar(x, 32), h("span.pet-chip-name", x.name), x.sample ? h("span.sample-dot", "SAMPLE") : null));
     }
-    if (!S.settings.addBarHidden || pets.length > 1) {
+    if (pets.length > 1) { // one pet: add more from More → Pets
       switcher.append(h("button.pet-chip.add", { type: "button", "data-k": "bar-add-pet", onclick: () => openPetSheet() },
         h("span.avatar.av-add", { "aria-hidden": "true" }, "+"), h("span.pet-chip-name", "Add pet")));
     }

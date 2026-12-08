@@ -5,7 +5,7 @@
 // Plus the "+" sheet: every log type in one place, the ones this pet logs most first.
 // Nothing new is stored except the list itself (settings.checklist[petId]); progress is read from today's logs.
 
-import { S, setSetting, eventsOf } from "../state.js";
+import { S, setSetting, eventsOf, refresh } from "../state.js";
 import { h, put, sheet, toast, isoDate, ago, buzz, motionOK, parseDate } from "../util.js";
 import { dueItems, skillsFor } from "../logic.js";
 import { logMeal, logTreat, logPoop, logWalk, logPlay, logEggs, logMed, markGiven, eventSheet, unwellSheet, quickLog, openPetSheet, speciesOf } from "../forms.js";
@@ -23,10 +23,18 @@ const ITEMS = {
   meals: { e: "🍽️", type: "meal", label: (p) => ({ rabbit: "Hay and greens", chicken: "Feed and water" }[p.species] || "Meals"), target: (p) => countOf(p, "meals", ["dog", "cat"].includes(p.species) ? 2 : 1), tap: () => logMeal(), counts: true },
   walk: { e: "🚶", type: "walk", label: (p) => (countOf(p, "walk", 1) > 1 ? "Walks" : "Walk"), target: (p) => countOf(p, "walk", 1), tap: () => logWalk(), for: ["dog"], counts: true },
   play: { e: "🧶", type: "play", label: () => "Play time", target: () => 1, tap: () => logPlay() },
-  train: { e: "🎯", type: "training", label: (p) => { const q = p.id === "__new" ? null : gameOf(p).daily; return q ? `1-minute ${q.name}` : "1-minute training"; }, hint: () => "This week's skill · tap to start", target: () => 1, tap: (p) => doNow(p), when: (p) => skillsFor(p).length > 0 },
+  train: { e: "🎯", type: "training", label: (p) => { const q = p.id === "__new" ? null : gameOf(p).daily; return q ? q.name : "Training"; }, hint: (p) => trainHint(p), target: () => 1, tap: (p) => doNow(p), when: (p) => skillsFor(p).length > 0 },
   poop: { e: "💩", type: "poop", label: (p) => (p.species === "rabbit" ? "Droppings check" : "Poop check"), target: () => 1, tap: () => logPoop() },
   eggs: { e: "🥚", type: "eggs", label: () => "Collect eggs", target: () => 1, tap: () => logEggs(), for: ["chicken"] },
 };
+/** "1 more to Level 1 check · 1 min counts": the real count from this pet's sessions (same names as Train). */
+function trainHint(p) {
+  try {
+    const a = gameOf(p), q = a.daily, pr = q && a.progress && a.progress[q.skillId];
+    if (pr && pr.next) return `${pr.ready ? `Level ${pr.next} check ready` : pr.needDay ? `Level ${pr.next} check: one more day` : `${pr.toGo} more to Level ${pr.next} check`} · 1 min counts`;
+  } catch { /* fall through */ }
+  return "1 min counts";
+}
 const countOf = (p, id, def) => { const n = (p.__counts && p.__counts[id]) || ((S.settings.checklistN || {})[p.id] || {})[id]; return Number.isInteger(n) && n >= 1 && n <= 4 ? n : def; };
 /** The pet's own checklist items: [{ id, e, label }] in settings.customItems[petId]. */
 export const customsOf = (p) => ((S.settings.customItems || {})[p.id] || []).filter((c) => c && c.id && c.label);
@@ -236,6 +244,13 @@ function popText(p, r) {
   return "✓";
 }
 
+/** The tap you can see: an empty 44px circle that fills and ticks. Rows that need 2+ (meals, medicine doses) show one small circle per tap. */
+function checkMark(r) {
+  const many = r.need > 1 && r.need <= 4;
+  if (!many) return h(`span.td-check${r.done ? ".on" : ""}`, { "aria-hidden": "true" }, r.done ? "✓" : "");
+  return h("span.td-check.multi", { "aria-hidden": "true" }, Array.from({ length: r.need }, (_, i) => h(`i${i < r.n ? ".on" : ""}`, i < r.n ? "✓" : "")));
+}
+
 function rowTile(p, r, prev, next = false) {
   const k = r.need ? Math.min(1, r.n / r.need) : r.done ? 1 : 0;
   const just = r.done && prev && !prev.done;
@@ -248,7 +263,7 @@ function rowTile(p, r, prev, next = false) {
       pop ? h("span.td-pop", { "aria-hidden": "true" }, pop) : null,
       just ? h("span.td-burst", { "aria-hidden": "true" }, [0, 45, 90, 135, 180, 225, 270, 315].map((a) => h("i", { style: `--a:${a}deg` }))) : null),
     h("span.td-t", h("b", r.label), h("span.td-s", r.sub)),
-    next ? h("span.td-next", { "aria-hidden": "true" }, "Next") : h("span.td-plus", { "aria-hidden": "true" }, r.done ? "" : "+"),
+    checkMark(r),
     h("span.vh", r.done ? ", done, tap to see or change" : ", tap to log"));
   holdToOpen(btn, r);
   return h("li", btn);
@@ -257,11 +272,26 @@ function rowTile(p, r, prev, next = false) {
 /** The row that pulses "Next": one that's usually done about now, else the first one not done. */
 const nextIdx = (rows) => { const d = rows.findIndex((x) => !x.done && x.due); return d >= 0 ? d : rows.findIndex((x) => !x.done); };
 
+/** One real fact from the logs for a day (0 = today, 1 = yesterday): "2 walks · 60 min", "1 session". Null when nothing was logged. */
+function dayFact(p, back) {
+  const a = startOfDay() - back * 864e5, b = a + 864e5;
+  const day = S.events.filter((e) => e.petId === p.id && e.at >= a && e.at < b);
+  const n = (t) => day.filter((e) => e.type === t).length;
+  const walkMin = day.filter((e) => e.type === "walk").reduce((m, e) => m + (e.minutes || 0), 0);
+  const bits = [n("walk") && `${n("walk")} walk${n("walk") > 1 ? "s" : ""}`, walkMin && `${walkMin} min`,
+    n("training") && `${n("training")} session${n("training") > 1 ? "s" : ""}`, n("play") && `${n("play")} play`, n("eggs") && "eggs collected"].filter(Boolean);
+  return bits.length ? bits.slice(0, 3).join(" · ") : null;
+}
+
 /** Nova's line for the top of Today: 0 done, some done, all done. */
 function greeting(p, done, total) {
   const nm = (S.settings.trainerName || "").trim();
   const hr = new Date().getHours();
   if (!total) return ["Your list is empty. Tap Edit list to add what " + p.name + "'s day needs.", "think"];
+  if (!p.sample && done < total) {
+    const f = hr < 12 ? dayFact(p, 1) : hr >= 17 ? dayFact(p, 0) : null;
+    if (f) return [`${hr < 12 ? "Yesterday" : "Today"}: ${f}`, "think"];
+  }
   if (done === total) return [`All done. ${p.name} is a lucky ${p.species === "chicken" ? "flock" : "one"}.`, "proud"];
   if (done) return [total - done === 1 ? `One to go${nm ? `, ${nm}` : ""}. ${p.name} noticed what you did.` : `${done} down, ${total - done} to go. ${p.name} noticed.`, "happy"];
   const hi = hr < 12 ? "Morning" : hr < 18 ? "Afternoon" : "Evening";
@@ -307,7 +337,7 @@ function weekStrip(p) {
   const ws = weekAndSticker(p);
   return h("div.td-week", { role: "img", "aria-label": `This week: ${ws.count} of 3 days to win the week` },
     h("span.wk-dots", { "aria-hidden": "true" }, ws.week.map((d) => h(`span.wk-dot${d.on ? ".on" : ""}${d.today ? ".today" : ""}`, d.on ? "✓" : "SMTWTFS"[parseDate(d.date).getDay()]))),
-    h("span.td-wk-t", { "aria-hidden": "true" }, ws.count >= 3 ? "Week won 🏆" : ws.count === 2 ? "1 more day wins the week" : `${ws.count} of 3 days wins the week`));
+    h("span.td-wk-t", { "aria-hidden": "true" }, ws.count >= 3 ? "Week won 🏆" : ws.count === 2 ? "1 more day wins the week" : `Week: ${ws.count} of 3 days`));
 }
 
 /** "Day complete!": one full-screen end card (Nova, the week, today's sticker, Continue) instead of stacked dialogs. */
@@ -329,7 +359,8 @@ function dayComplete(p) {
           h("i", "SMTWTFS"[parseDate(d.date).getDay()]), h("b", d.on ? "✓" : "")))),
         h("b", ws.count >= 3 ? `${ws.count} days: week won 🏆` : `${ws.count} of 3 days wins the week`)),
       ws.sticker
-        ? h("div.dd-tile.dd-sticker", h("span.dd-tl", "Today's sticker"), h("span.dd-se", { "aria-hidden": "true" }, ws.sticker.e), h("b", `No. ${ws.sticker.n}`), h("span.dd-st", ws.sticker.t))
+        ? h("div.dd-tile.dd-sticker", h("span.dd-tl", "Today's sticker"), h("span.dd-se", { "aria-hidden": "true" }, ws.sticker.e), h("b", `Sticker ${ws.sticker.n} is yours`), h("span.dd-st", ws.sticker.t),
+          h("span.dd-tmrw", h("i", { "aria-hidden": "true" }, "?"), "Tomorrow: ?"))
         : h("div.dd-tile.dd-sticker.none", h("span.dd-tl", "Today's sticker"), h("span.dd-se", { "aria-hidden": "true" }, "🍪"), h("span.dd-st", "A walk, play or a training minute counts as time together, and earns one."))),
     h("div.dd-foot",
       h("button.btn.btn-blue.wide", { type: "button", "data-k": "dd-continue", autofocus: true, onclick: close }, "Continue"),
@@ -346,12 +377,15 @@ function dayComplete(p) {
 }
 
 /** "Today so far": everything logged today for this pet, newest first; tap to edit. */
+let soFarAll = false;
 export function todaySoFar(p) {
-  const list = S.events.filter((e) => e.petId === p.id && e.at >= startOfDay()).sort((a, b) => b.at - a.at);
+  const full = S.events.filter((e) => e.petId === p.id && e.at >= startOfDay()).sort((a, b) => b.at - a.at);
+  const list = soFarAll ? full : full.slice(0, 3);
   return h("section.sec.td-log", { "aria-labelledby": "tsf-h" },
     h("h2.sec-title", { id: "tsf-h" }, "Today so far"),
     list.length ? eventList(list, (e) => (e.type === "symptom" ? unwellSheet(e) : eventSheet(e.type, e)))
-      : novaSay("Quiet so far. Tap a tile above, or the + button.", "sleepy"));
+      : novaSay("Quiet so far. Tap a tile above, or the + button.", "sleepy"),
+    full.length > 3 ? h("button.linkish", { type: "button", "data-k": "sofar-more", onclick: () => { soFarAll = !soFarAll; refresh(); } }, soFarAll ? "Show less" : `Show all ${full.length}`) : null);
 }
 
 function editList(p) {
@@ -432,7 +466,7 @@ export function logSheet(p) {
       h("span.ls-e", { "aria-hidden": "true" }, e), h("b", label), h("span.ls-ago", `Last: ${last(type)}`));
     put(body,
       topN ? h("p.ls-cap", `${p.name}'s most used`) : null,
-      h("div.ls-grid", tiles.map((x, i) => tile(x.t, i < topN))),
-      h("p.small.muted.ls-note", "One tap logs it now. Undo or add details after."));
+      h("div.ls-grid.ls-big", tiles.slice(0, 3).map((x, i) => tile(x.t, i < topN))),
+      tiles.length > 3 ? h("div.ls-grid.ls-small", tiles.slice(3).map((x) => tile(x.t, false))) : null);
   });
 }

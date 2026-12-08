@@ -1,10 +1,10 @@
 // Home (Today): the day's checklist, what's due, today so far, then the partner card and extras folded behind one row,
 // and one gentle nudge.
 
-import { planSheet, weekAndSticker, showUpDates } from "./doitnow.js";
+import { planSheet } from "./doitnow.js";
 import { todayCard, todaySoFar } from "./today.js";
 import { S, pet, setSetting, logsOf, LOG_TYPES } from "../state.js";
-import { h, put, em, fmtDate, isoDate, ageText, sinceText, isAnniversary, sheet, parseDate } from "../util.js";
+import { h, put, em, fmtDate, isoDate, ageText, sinceText, isAnniversary, sheet } from "../util.js";
 import { healthAlerts, backupDue, dueItems, dueText } from "../logic.js";
 import { speciesOf, openPetSheet, markGiven, doneRecord } from "../forms.js";
 import { sampleStrip, alertCard, avatar, chevron } from "./parts.js";
@@ -26,7 +26,7 @@ export function home(main) {
     recapCard(p),
     dueToday(p),
     soFar(p),
-    care ? careLinks() : homeMore(p, a, tr),
+    care ? careLinks() : null,
     nudge(p, a, tr),
   );
   // Once, right after the first thing they log: offer the daily reminder (the only trigger a no-server app has).
@@ -54,46 +54,21 @@ function soFar(p) {
 }
 
 // ---------- the top bar's stat pills (app.js draws them): honest numbers, each one explained in a small sheet ----------
-/** The three pills on the right of the top bar: days this week, partner level, stickers. Real numbers only; none in care-diary mode. */
+/** The one pill on the right of the top bar: "⭐ Lv 3". Real level only; none in care-diary mode. It opens a small sheet that says where XP comes from. */
 export function statPills(p) {
   if (!p || S.settings.careOnly) return [];
-  const ws = weekAndSticker(p), a = gameOf(p), stickers = showUpDates(p).length;
-  const pill = (k, e, text, label, fn) => h("button.stat-pill", { type: "button", "data-k": `pill-${k}`, "aria-label": `${label}. What's this?`, onclick: fn },
-    h("span.sp-e", { "aria-hidden": "true" }, e), h("b.sp-n", { "aria-hidden": "true" }, text));
+  const a = gameOf(p);
   const sample = p.sample ? h("p.small.muted.ss-note", "These are example numbers from Nova's sample.") : null;
   const big = (e, title, text) => [h("div.ss-top", h("span.ss-e", { "aria-hidden": "true" }, e), h("p.ss-title", title)), h("p.ss-text", text)];
   return [
-    pill("week", "🗓️", `${ws.count}/7`, `${ws.count} of 7 days this week`, () => sheet("Days this week", (body, close) => put(body,
-      big("🗓️", `${ws.count} of 7 days`, "A day counts when you spend time together: training, a walk, play or a care task like brushing. Meals and poop checks are care admin, so they don't. Three days wins the week."),
-      h("div.ss-week", { role: "img", "aria-label": `${ws.count} of 7 days this week` }, ws.week.map((d) => h(`span.ss-day${d.on ? ".on" : ""}${d.today ? ".today" : ""}`, { "aria-hidden": "true" },
-        h("i", "SMTWTFS"[parseDate(d.date).getDay()]), h("b", d.on ? "✓" : "")))),
-      h("p.ss-text", "Miss a day? Nothing is lost. Monday is a fresh start."),
-      sample,
-      h("button.btn.btn-blue.wide", { type: "button", onclick: close }, "Got it")))),
-    pill("level", "⭐", String(a.level.level), `${p.name} is level ${a.level.level}`, () => sheet(`${p.name}'s level`, (body) => put(body,
+    h("button.stat-pill", { type: "button", "data-k": "pill-level", "aria-label": `${p.name} is level ${a.level.level}. What's this?`, onclick: () => sheet(`${p.name}'s level`, (body) => put(body,
       big("⭐", `Level ${a.level.level}`, a.level.max ? `The top level, with ${a.xp} XP.` : `${a.level.into} of ${a.level.need} XP to level ${a.level.level + 1}.`),
       bar(a.level.max ? 1 : a.level.into, a.level.max ? 1 : a.level.need, "gold"),
       h("p.ss-text", "XP comes from real minutes together: training sessions, walks, stamps and quests. Never from opening the app, likes or shares."),
       sample,
-      h("a.btn.btn-blue.wide", { href: "#/train", "data-k": "pill-go-train" }, "Train for XP")))),
-    pill("stickers", "🍪", String(stickers), `${stickers} sticker${stickers === 1 ? "" : "s"}`, () => sheet("Stickers", (body) => put(body,
-      big("🍪", `${stickers} sticker${stickers === 1 ? "" : "s"}`, "One for every day you showed up with your pet. Never lost, never bought."),
-      sample,
-      h("a.btn.btn-blue.wide", { href: "#/more/jar", "data-k": "pill-go-jar" }, "See the treat jar")))),
+      h("a.btn.btn-blue.wide", { href: "#/train", "data-k": "pill-go-train" }, "Train for XP"))) },
+    h("span.sp-e", { "aria-hidden": "true" }, "⭐"), h("b.sp-n", { "aria-hidden": "true" }, `Lv ${a.level.level}`)),
   ];
-}
-
-// Below Today, the game extras sit behind one row so Home stays short. Open/closed is remembered for this visit.
-let moreOpen = false;
-function homeMore(p, a, tr) {
-  const lv = a.level;
-  const d = h("details.home-more", { open: moreOpen, ontoggle: (e) => { moreOpen = e.currentTarget.open; } },
-    h("summary", { "data-k": "home-more" },
-      h("span.hm-av", { "aria-hidden": "true" }, avatar(p, 40), h("b.hm-lv", String(lv.level))),
-      h("span.hm-t", h("b", `${p.name}: level ${lv.level}`), h("span", lv.max ? "Top level" : `${lv.need - lv.into} XP to level ${lv.level + 1} · badges, art, journal`))),
-    partnerCard(p, a, tr),
-    extras(p, a, tr));
-  return d;
 }
 
 function careLinks() {
@@ -111,7 +86,8 @@ function stageText(p, a) {
   return [speciesOf(p.species).label, age, home].filter(Boolean).join(" · ");
 }
 
-function partnerCard(p, a, tr) {
+/** The partner card (level, XP, stats, share). Home no longer shows it: it lives in More. */
+export function partnerCard(p, a, tr) {
   const st = stageText(p, a);
   const stats = a.stats.filter((s) => !s.na);
   const lv = a.level;
@@ -167,7 +143,7 @@ function dueToday(p) {
 }
 
 /** Everything else is one tap away, as a row of icons (less text on Home). */
-function extras(p, a, tr) {
+export function extras(p, a, tr) {
   const earned = a.badges.filter((b) => b.earned).length;
   const tile = (href, e, label, k) => h("a.ex-tile", { href, "data-k": k }, h("span.ex-e", { "aria-hidden": "true" }, e), h("span.ex-l", label));
   return h("nav.extras", { "aria-label": "More to explore" },
@@ -201,12 +177,13 @@ function nudge(p, a, tr) {
   const logs = logsOf();
   const now = Date.now();
   // Backing up matters more than installing once there's something to lose (3+ logs).
-  const backupFirst = logs.length >= 3 && backupDue(now);
+  const backupFirst = logs.length >= 20 && backupDue(now);
   let card = null;
   if (!backupFirst) { try { card = installCard(); } catch { card = null; } }
   if (card) return h("div.nudge-slot", card);
   if (!logs.length) return null;
-  if (backupDue(now)) {
+  const firstAt = logs.reduce((m, e) => Math.min(m, e.at), now);
+  if (backupDue(now) && logs.length >= 20 && now - firstAt >= 14 * 864e5) {
     return h("aside.nudge.nudge-backup", { "aria-labelledby": "nudge-h" },
       h("div.nudge-top", h("span.nudge-ic", { "aria-hidden": "true" }, "💾"), h("h2.nudge-h", { id: "nudge-h" }, "Back up the diary?")),
       h("p", S.settings.lastBackup ? `Last backup ${fmtDate(S.settings.lastBackup, { day: "numeric", month: "short" })}. ` : "It lives only on this phone. ",

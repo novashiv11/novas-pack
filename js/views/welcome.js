@@ -13,8 +13,6 @@ import { trainingPicker, confetti } from "./gameui.js";
 import { ANCHORS } from "./doitnow.js";
 import { dayPreview, checklistOf, novaSay, timeOfDay } from "./today.js";
 import { sound } from "../sound.js";
-import { scene } from "../scenes.js";
-import { SCENES } from "../../data/scenes.js";
 import * as ics from "../ics.js";
 
 function welcomeInstall() {
@@ -121,7 +119,7 @@ function wizard(main, step) {
       catch { msg.textContent = "Couldn't read that photo. Try a JPG or PNG."; }
     });
     const iconsBox = optionCards("Icon", PET_ICONS.map((e) => [e, e, ""]), wiz.icon || "", (v) => { wiz.icon = v; wiz.photo = null; draw(); }, "ob-icons");
-    head = sky(view, title(`A face for ${wiz.name || "your pet"}`), novaSay("For the home screen. Skip it if you like, you can add one later.", "happy"));
+    head = sky(view, title(`A face for ${wiz.name || "your pet"}`), novaSay("Optional.", "happy"));
     body = card(
       h("div.ob-photo",
         h("label.btn.btn-line.ob-choose", em("📷"), wiz.photo ? " Choose another photo" : " Choose a photo", file),
@@ -133,13 +131,12 @@ function wizard(main, step) {
     draw();
   } else if (step === 4) {
     const rows = dayPreview(draft), ids = checklistOf(draft);
-    head = sky(title(`Here's ${wiz.name || "your pet"}'s day`), novaSay("Tap each one as you do it. The ring fills and you get a tick. That's the whole game.", "proud"));
+    head = sky(title(`Here's ${wiz.name || "your pet"}'s day`), novaSay("Tap it when it's done.", "proud"));
     body = card(
       h("ul.ob-day", { "aria-label": "Daily checklist" }, rows.map((r, i) => h("li.ob-daytile", { "data-cat": ids[i] || "own" },
         h("span.td-node", h("span.td-e", { "aria-hidden": "true" }, r.e)), h("span.td-t", h("b", r.label), h("span.td-s", r.sub))))),
       h("div.ob-meals", { role: "group", "aria-label": "Meals a day" }, h("span", "Meals a day"),
         [1, 2, 3].map((n) => h(`button.chip${(wiz.meals || (["dog", "cat"].includes(draft.species) ? 2 : 1)) === n ? ".on" : ""}`, { type: "button", "data-k": `ob-meals-${n}`, "aria-pressed": String((wiz.meals || (["dog", "cat"].includes(draft.species) ? 2 : 1)) === n), onclick: () => { wiz.meals = n; refresh(); } }, String(n)))),
-      h("p.ob-note", "Medicines you add show up here when they're due. Change the list any time with Edit list."),
       h("div.ob-foot", next("Looks good", () => goStep(5))));
   } else {
     const picks = [...ANCHORS.map(([v, e, label, t]) => [v, e, label, t]), ["none", "🔕", "No reminder", "Maybe later"]];
@@ -229,34 +226,22 @@ export function welcome(main, arg, sub) {
     h("img.disc.welcome-nova", { src: NOVA, alt: "", width: "120", height: "120" }),
     h("span.wh-medal", { "aria-hidden": "true" }, "LEVEL", h("b", "UP!")),
     h("span.wh-pop", { "aria-hidden": "true" }, "+10 XP"));
-  let fives = 0;
   nova.addEventListener("click", () => {
-    fives++;
     nova.classList.remove("hi"); void nova.offsetWidth; nova.classList.add("hi");
     buzz(15);
     if (motionOK()) confetti();
-    hint.textContent = fives === 1 ? "That's how a win feels. Real XP comes from real minutes with your pet." : fives < 5 ? "Again? I like you already." : "Okay, okay. Go add your pet. 🐾";
   });
-  const hint = h("p.small.muted.wh-hint", { "aria-live": "polite" }, "Tap me. Go on.");
-  const how = [
-    ["1", "Do 1 minute", SCENES.sit && SCENES.sit[2]],
-    ["2", "Level up", SCENES.recall && SCENES.recall[3]],
-    ["3", "Share the win", SCENES.stay && SCENES.stay[3]],
-  ];
   put(main, h("section.welcome",
     h(`div.stage.wel-stage.tod-${timeOfDay()}`,
       h("span.st-sky", { "aria-hidden": "true" }, h("span.st-sun"), h("span.st-cloud.c1"), h("span.st-cloud.c2")),
-      nova, hint,
+      nova,
       h("h1", { tabindex: "-1", id: "page-title" }, "Tiny daily wins with your pet."),
-      h("p.lede", "One minute a day. Free, private, no account.")),
+      h("p.lede", "One minute a day. Free.")),
     h("div.welcome-ctas",
       h("a.btn.btn-blue.wide", { href: "#/welcome/add", "data-k": "wel-add" }, "Add my pet"),
       h("a.btn.btn-line.wide", { href: "#/ready", "data-k": "wel-ready" }, "No pet yet? Get ready")),
-    welcomeInstall(),
-    h("ol.welcome-how", { "aria-label": "How it works" }, how.map(([n, t, sp]) => h("li",
-      sp ? h("figure.wh-pic", scene(sp)) : null, h("span.wh-n", { "aria-hidden": "true" }, n), h("b", t)))),
-    h("details.more-box.restore", h("summary", "Have a backup? Restore it"), importForm("replace")),
-    h("p.small.muted", "Everything stays on this phone. ", h("a", { href: "privacy.html" }, "Privacy notice"), " · ", h("a", { href: "card.html" }, "Pack Card maker"))));
+    h("div.wel-links", h("details.more-box.restore", h("summary", { "data-k": "wel-restore" }, "Restore a backup"), importForm("replace")),
+      h("a", { href: "privacy.html", "data-k": "wel-privacy" }, "Privacy"))));
 }
 
 // ---------- app-shell hooks ----------
