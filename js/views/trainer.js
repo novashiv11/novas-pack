@@ -52,11 +52,11 @@ export function trainer(main, arg) {
             : tr.xp >= tr.next.xp ? ` · ${tr.lessonsToGo} more Academy lesson${tr.lessonsToGo === 1 ? "" : "s"} to ${tr.next.name}`
               : ` · ${tr.next.xp - tr.xp} to ${tr.next.name}${tr.lessonsToGo ? ` (plus ${tr.next.lessons} lessons)` : ""}`))),
       bar(tr.next ? tr.into : 1, tr.next ? tr.need : 1, "gold"),
-      h("ol.rank-ladder", RANKS.map((r, i) => h(`li${i <= rIdx ? ".reached" : ""}${r.id === tr.rank.id ? ".current" : ""}`,
+      h("details.fold.rank-fold", h("summary", { "data-k": "rank-all" }, "All ranks"), h("ol.rank-ladder", RANKS.map((r, i) => h(`li${i <= rIdx ? ".reached" : ""}${r.id === tr.rank.id ? ".current" : ""}`,
         h("span.rl-dot", { "aria-hidden": "true" }, i <= rIdx ? "✓" : ""),
         h("span.rl-name", r.name), h("span.rl-xp", `${r.xp.toLocaleString()} XP${r.lessons ? ` + ${r.lessons} lessons` : ""}`),
         h("span.vh", i <= rIdx ? ", reached" : ", not yet")))),
-      h("p.small.muted", "Trainer ranks are learning milestones in this app, not a qualification."),
+      h("p.small.muted", "Trainer ranks are learning milestones in this app, not a qualification.")),
       p && p.sample ? h("p.small.muted", "Sample mode: Nova's sample progress counts here, never towards your real rank.") : null),
     h("section.sec", { "aria-labelledby": "ac-h" },
       h("div.ac-head",

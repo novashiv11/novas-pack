@@ -23,7 +23,7 @@ export function adventures(main) {
     pageHead("Adventures"), trainNav("adv"),
     h("section.alb-cover", { "aria-label": "Adventure Book progress" },
       h("span.alb-emoji", { "aria-hidden": "true" }, "📖"),
-      h("div.alb-text", h("h2", "Adventure Book"), h("p.small", h("b", String(earned.size)), ` of ${stamps.length} stamps`), bar(earned.size, stamps.length, "gold"))),
+      h("div.alb-text", h("h2", "Adventure Book"), h("p.small", h("b", String(earned.size)), ` of ${stamps.length} stamps · +${XP.stamp} XP each`), bar(earned.size, stamps.length, "gold"))),
     dog ? walkCard(p, a) : null,
     sets.map((set) => {
       const list = stamps.filter((s) => s.set === set.id);
@@ -66,7 +66,7 @@ function stampTile(p, a, s, got) {
         got && got.row && got.row.photo ? h("img", { src: got.row.photo, alt: "" }) : h("span.stamp-em", s.emoji),
         got ? h("span.stk-check", "✓") : null),
       h("span.stamp-title", { "aria-hidden": "true" }, s.title),
-      h("span.stamp-meta", { "aria-hidden": "true" }, got ? fmtDate(got.date || got.at, { day: "numeric", month: "short" }) : s.auto ? `${Math.min(a.walks.length, s.auto.walks)} of ${s.auto.walks}` : `+${XP.stamp} XP`)));
+      h("span.stamp-meta", { "aria-hidden": "true" }, got ? fmtDate(got.date || got.at, { day: "numeric", month: "short" }) : s.auto ? `${Math.min(a.walks.length, s.auto.walks)} of ${s.auto.walks}` : "")));
 }
 
 function stampSheet(p, s, got) {

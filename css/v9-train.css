@@ -274,3 +274,5 @@ body:has(.lp) .tabbar,body:has(.lp) .fab{display:none}
 .know-t span{font-size:var(--t12);color:var(--muted);font-weight:600}
 .know-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kn-focus{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--c-train) 10%,var(--surface));font-weight:700}
+.stamp-meta:empty{display:none}
+.rank-fold{margin-top:8px;border:0!important;background:none}.rank-fold>summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--blue);cursor:pointer}
