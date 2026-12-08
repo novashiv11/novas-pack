@@ -35,6 +35,12 @@ export const QUIZ = {
   place: { e: "🛏️", q: "You say \"bed\". {name}…", a: ["Doesn't go yet", "Goes when I stand by the bed", "Goes from a few steps away", "Goes from across the room", "Goes from another room"] },
   "find-it": { e: "👃", q: "You hide a treat and say \"find it!\". {name}…", a: ["Doesn't search yet", "Finds it under cups, watching me hide it", "Finds it under cups, hidden out of sight", "Finds it around one room", "Finds it across two rooms"] },
   "roll-over": { e: "🌀", q: "You lure {name} from a down on a soft rug…", a: ["Stays put", "Leans onto one hip", "Goes onto their side", "Rolls all the way over", "Rolls over for a small hand signal"] },
+  "back-up": { e: "↩️", q: "You step towards {name} in a hallway. They…", a: ["Stand still or step forward", "Take one step back", "Take three steps back", "Back up in a room, on the word", "Back up in the garden, on the word"] },
+  "leg-weave": { e: "∞", q: "You stand with your feet apart. {name}…", a: ["Won't go through", "Go through for a treat", "Go round one leg as I step", "Weave slowly as I walk", "Weave on a small hand signal"] },
+  "go-round": { e: "🔶", q: "You show {name} a cone and a treat. They…", a: ["Ignore the cone", "Follow the treat round it", "Go round with a small lure", "Go round when I point", "Go round from a few steps away"] },
+  "whistle-recall": { e: "🔔", q: "You toot the whistle. {name}…", a: ["Don't know it yet", "Look for a treat", "Come from a few steps, at home", "Come across the garden", "Come in a safe space, on a long line"] },
+  "polite-passing": { e: "🐕", q: "Another dog appears. {name}…", a: ["Gets worried or pulls", "Stays calm from very far away", "Stays calm across a field", "Stays calm on a wide path", "Stays calm passing on the street"] },
+  "cafe-settle": { e: "☕", q: "You sit down somewhere new. {name}…", a: ["Won't settle", "Lies on the mat at home", "Settles while I sit at home", "Settles somewhere new", "Settles at a quiet cafe"] },
 };
 const DOTS = ["·", "L1", "L2", "L3", "L4"];
 

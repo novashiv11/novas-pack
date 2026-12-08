@@ -7,6 +7,12 @@ export const EASY = {
   place: { need: "tiny treats and their bed", steps: ["Stand by the bed. Say \"bed\".", "Throw a treat onto the bed.", "When they lie down, give another.", "Take 1 step away and try again."], win: "Did they go to the bed? That's a win." },
   "find-it": { need: "3 cups and a few treats", steps: ["Turn 3 cups upside down.", "Let your dog watch you hide a treat under one.", "Say \"find it!\"", "Let them sniff and get it. Cheer!"], win: "Did they find the treat? That's a win." },
   "roll-over": { need: "a soft rug and tiny treats", steps: ["Ask for a down on the rug.", "Move a treat from their nose to their shoulder.", "They lean onto one hip. Treat!", "Next time a bit further. Stop after 3 tries."], win: "Did they lean or roll a little? That's a win." },
+  "back-up": { need: "tiny treats and a hallway", steps: ["Stand facing your dog in a narrow hallway.", "Take 1 small step towards them.", "When a paw goes back, give a treat.", "Say \"back\" before you step. Stop after 5 tries."], win: "Did they take a step back? That's a win." },
+  "leg-weave": { need: "tiny treats", steps: ["Stand with your feet apart.", "Hold a treat low and lead your dog through your legs.", "Give them the treat on the other side.", "Take a slow step. Lead them round your other leg."], win: "Did they go through your legs? That's a win." },
+  "go-round": { need: "a cone or bucket and treats", steps: ["Put a cone on the floor.", "Hold a treat by your dog's nose.", "Lead them all the way round the cone.", "Give the treat. Say \"round\" next time."], win: "Did they go round the cone? That's a win." },
+  "whistle-recall": { need: "a whistle and tiny treats", steps: ["Blow the whistle once. Give a treat right away.", "Do it 10 times at home.", "Step back. Blow once. Treat when they come.", "Only in a safe, fenced place."], win: "Did they run to you at the whistle? That's a win." },
+  "polite-passing": { need: "tiny treats and lots of space", steps: ["Stand far from another dog.", "When your dog looks at it, say \"yes!\" and give a treat.", "Turn and walk away. Treat as you go.", "Next time, go a tiny bit closer."], win: "Did they stay calm with a dog far away? That's a win." },
+  "cafe-settle": { need: "a mat and a chew", steps: ["Put a mat on the floor at home.", "Treat your dog for lying on it.", "Sit on a chair. Treat now and then.", "Take the mat to a quiet place."], win: "Did they lie on the mat and relax? That's a win." },
   recall: {
     need: "tiny treats and a happy voice",
     steps: [

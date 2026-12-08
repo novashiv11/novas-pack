@@ -215,4 +215,41 @@ export const SCENES = {
     { bg: "room", parts: [{ t: "mat", x: 104, y: 92, s: 1.7 }, { t: "dog", v: "lean", x: 106, y: 88, s: 1.4, flip: true }, { t: "ring", x: 119, y: 80, r: 13, ry: 9 }, { t: "person", v: "kneel", x: 30, arm: "reach", hold: "treat", hair: 1 }, { t: "bubble", text: "yes!", x: 54, y: 16, c: "gold", to: [40, 38] }] },
     { bg: "room", parts: [{ t: "mat", x: 100, y: 92, s: 1.7 }, { t: "dog", v: "belly", x: 100, y: 89, s: 1.35, flip: true, mouth: "open" }, { t: "spin", x: 100, y: 64, rx: 38, ry: 22, c: "gold", from: 190, sweep: 160 }, { t: "tally", x: 50, y: 16, n: 3, s: 1.3 }, { t: "label", text: "max 3 tries", x: 50, y: 38 }] },
   ],
+  // ---------- More Advanced (v14) ----------
+  "back-up": [
+    { bg: "hall", parts: [SHOW(112, { s: 1.2, look: "up" }), { t: "person", x: 36, arm: "low", hold: "treat", hair: 1 }, { t: "label", text: "narrow hallway", x: 80, y: 90 }] },
+    { bg: "hall", parts: [{ t: "dog", v: "stand", x: 112, s: 1.2, flip: true }, { t: "person", v: "walk", x: 62, arm: "low", hair: 1 }, { t: "arrow", from: [72, 36], to: [96, 36], c: "gold" }, { t: "label", text: "1 small step", x: 80, y: 14 }] },
+    { bg: "hall", parts: [{ t: "dog", v: "stand", x: 126, s: 1.2, flip: true, mouth: "open" }, { t: "person", x: 50, arm: "low", hold: "treat", hair: 1 }, { t: "arrow", from: [108, 62], to: [128, 62], c: "gold", dash: true }, { t: "bubble", text: "yes!", x: 52, y: 16, c: "gold", to: [50, 30] }] },
+    { bg: "hall", parts: [{ t: "dog", v: "stand", x: 128, s: 1.2, flip: true }, { t: "person", x: 36, arm: "out", hair: 1 }, { t: "bubble", text: "back", x: 46, y: 14, c: "gold", to: [38, 30] }, { t: "tally", x: 120, y: 14, n: 5, s: 1.2 }] },
+  ],
+  "leg-weave": [
+    { bg: "room", parts: [{ t: "person", x: 70, arm: "down", hair: 1 }, { t: "dog", v: "stand", x: 126, s: 1.1, flip: true, look: "up" }, { t: "label", text: "feet apart", x: 70, y: 14 }] },
+    { bg: "room", parts: [{ t: "person", x: 70, arm: "down", hold: "treat", hair: 1 }, { t: "dog", v: "walk", x: 110, s: 1.1, flip: true }, { t: "arrow", from: [100, 84], to: [50, 84], c: "gold", bend: -10, dash: true }, { t: "label", text: "through!", x: 112, y: 14 }] },
+    { bg: "room", parts: [{ t: "person", v: "walk", x: 76, arm: "down", hair: 1 }, { t: "dog", v: "walk", x: 56, s: 1.1, mouth: "open" }, { t: "spin", x: 76, y: 66, rx: 30, ry: 12, c: "gold", from: 200, sweep: 300 }, { t: "label", text: "slow steps", x: 120, y: 18 }] },
+    { bg: "grass", parts: [{ t: "person", v: "walk", x: 76, arm: "out", hair: 1 }, { t: "dog", v: "walk", x: 58, s: 1.1, mouth: "open" }, { t: "bubble", text: "weave", x: 120, y: 16, c: "gold", to: [90, 40] }, { t: "check", x: 140, y: 46 }] },
+  ],
+  "go-round": [
+    { bg: "room", parts: [{ t: "cup", x: 84, s: 1.8 }, { t: "label", text: "a cone", x: 84, y: 14 }, SHOW(130, { s: 1.1 }), { t: "person", x: 30, hair: 1 }] },
+    { bg: "room", parts: [{ t: "cup", x: 84, s: 1.8 }, { t: "dog", v: "stand", x: 128, s: 1.1, flip: true, look: "up" }, { t: "hand", v: "pinch", treat: true, x: 106, y: 62, s: .8 }, { t: "person", x: 30, hair: 1 }] },
+    { bg: "room", parts: [{ t: "cup", x: 84, s: 1.8 }, { t: "dog", v: "walk", x: 60, s: 1.1, mouth: "open" }, { t: "spin", x: 84, y: 68, rx: 36, ry: 14, c: "gold", from: 200, sweep: 300 }, { t: "person", x: 134, arm: "low", hold: "treat", hair: 1, flip: true }, { t: "bubble", text: "round", x: 90, y: 14, c: "gold", to: [128, 34] }] },
+    { bg: "grass", parts: [{ t: "cup", x: 86, s: 1.8 }, { t: "dog", v: "walk", x: 118, s: 1.1, flip: true, mouth: "open" }, { t: "person", x: 28, arm: "point", hair: 1 }, { t: "arrow", from: [40, 30], to: [78, 54], c: "gold", dash: true }, { t: "check", x: 140, y: 20 }] },
+  ],
+  "whistle-recall": [
+    { bg: "room", parts: [{ t: "person", x: 36, arm: "up", hair: 1 }, { t: "bubble", text: "toot!", x: 70, y: 14, c: "gold", to: [40, 26] }, SHOW(112, { look: "up" }), { t: "label", text: "at home", x: 124, y: 16 }] },
+    { bg: "room", parts: [{ t: "person", x: 36, arm: "out", hold: "treat", hair: 1 }, SHOW(100, { mouth: "open" }), { t: "treat", x: 70, y: 90 }, { t: "label", text: "3 treats", x: 80, y: 14 }, { t: "spark", x: 132, y: 36 }] },
+    { bg: "grass", parts: [{ t: "person", x: 28, arm: "up", hair: 1 }, { t: "bubble", text: "toot!", x: 64, y: 14, c: "gold", to: [32, 26] }, { t: "dog", v: "run", x: 100, s: 1.1, mouth: "open" }, { t: "motion", x: 130, y: 62, len: 11, dir: -1 }] },
+    { bg: "grass", parts: [{ t: "person", x: 26, s: .9, arm: "lead", hair: 1 }, { t: "dog", v: "walk", x: 108, s: 1, flip: true }, { t: "lead" }, { t: "label", text: "safe space + long line", x: 84, y: 14 }, { t: "check", x: 144, y: 40 }] },
+  ],
+  "polite-passing": [
+    { bg: "grass", parts: [{ t: "person", x: 26, s: .9, arm: "lead", hair: 1 }, { t: "dog", v: "stand", x: 56, s: 1.05, look: "up" }, { t: "lead" }, { t: "dog", v: "walk", x: 146, s: .5, coat: "cream" }, { t: "arrow", from: [72, 46], to: [128, 46], c: "gold", both: true, dash: true }, { t: "label", text: "lots of space", x: 90, y: 14 }] },
+    { bg: "grass", parts: [{ t: "person", x: 26, s: .9, arm: "out", hold: "treat", hair: 1 }, { t: "dog", v: "sit", x: 60, s: 1.05, look: "up", mouth: "open" }, { t: "dog", v: "walk", x: 142, s: .5, coat: "cream" }, { t: "bubble", text: "yes!", x: 40, y: 14, c: "gold", to: [30, 28] }] },
+    { bg: "grass", parts: [{ t: "person", v: "walk", x: 24, s: .9, arm: "lead", hair: 1 }, { t: "dog", v: "walk", x: 58, s: 1, mouth: "open" }, { t: "lead" }, { t: "dog", v: "walk", x: 126, s: .55, coat: "cream" }, { t: "arrow", from: [90, 30], to: [60, 30], c: "gold", dash: true }] },
+    { bg: "grass", parts: [{ t: "person", v: "walk", x: 24, s: .9, arm: "lead", hair: 1 }, { t: "dog", v: "walk", x: 58, s: 1, calm: true }, { t: "lead" }, { t: "dog", v: "walk", x: 128, s: .7, coat: "cream" }, { t: "label", text: "a bit closer", x: 92, y: 14 }, { t: "check", x: 144, y: 24 }] },
+  ],
+  "cafe-settle": [
+    { bg: "room", parts: [{ t: "mat", x: 98, y: 92, s: 1.5 }, { t: "dog", v: "down", x: 100, y: 88, s: 1.3, flip: true, calm: true }, { t: "person", x: 34, arm: "low", hold: "treat", hair: 1 }, { t: "label", text: "portable mat", x: 100, y: 16 }] },
+    { bg: "room", parts: [{ t: "mat", x: 104, y: 92, s: 1.5 }, { t: "dog", v: "down", x: 106, y: 88, s: 1.3, flip: true, calm: true }, { t: "person", v: "crouch", x: 40, hair: 1 }, { t: "icon", v: "sleep", x: 120, y: 24 }, { t: "label", text: "you sit", x: 50, y: 14 }] },
+    { bg: "grass", parts: [{ t: "mat", x: 100, y: 92, s: 1.5 }, { t: "dog", v: "down", x: 102, y: 88, s: 1.3, flip: true, calm: true }, { t: "person", x: 38, arm: "down", hair: 1 }, { t: "label", text: "somewhere quiet", x: 90, y: 14 }] },
+    { bg: "grass", parts: [{ t: "mat", x: 104, y: 92, s: 1.5 }, { t: "dog", v: "down", x: 106, y: 88, s: 1.3, flip: true, calm: true }, { t: "person", x: 40, arm: "low", hold: "treat", hair: 1 }, { t: "clock", x: 132, y: 22, text: "short" }, { t: "check", x: 144, y: 50 }] },
+  ],
 };
