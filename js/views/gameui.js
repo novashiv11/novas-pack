@@ -72,7 +72,7 @@ function changes(p, a, before, after) {
     }
   }
   for (const b of a.badges) {
-    if (b.earned && !before.badges.has(b.id)) items.push({ emoji: b.emoji, badge: true, tag: "New badge", title: `New badge: ${b.name}`, text: b.kind === "skill" ? `${p.name} reached level ${G.SKILL_BADGE_LEVEL}: ${placeFor(b.skill, G.SKILL_BADGE_LEVEL).short}. Real progress.` : `${b.need}: done. That's showing up.`,
+    if (b.earned && !before.badges.has(b.id)) items.push({ emoji: b.emoji, badge: true, tag: b.name, title: b.name, text: b.kind === "skill" ? `${p.name} reached level ${G.SKILL_BADGE_LEVEL}: ${placeFor(b.skill, G.SKILL_BADGE_LEVEL).short}. Real progress.` : `${b.need}: done. That's showing up.`,
       share: { kind: "badge", title: b.name, sub: "New badge", emoji: b.emoji } });
   }
   if (after.level > before.level) items.push({ emoji: "🎉", tag: "Level up!", title: `${p.name} reached level ${after.level}`, text: "Small steps, adding up.",
@@ -117,12 +117,14 @@ function flushCele() {
 function achievementList(items, single = false) {
   return h("ul.mc-ach", { "data-k": "cele-list" }, items.map((it, i) => h(`li${it.badge ? ".is-badge" : ""}`, { style: `--i:${i}` },
     h("span.mc-ach-em", { "aria-hidden": "true" }, it.emoji),
-    h("span.mc-ach-t", it.tag ? h("small", it.tag) : null, !single ? h("b", it.title) : null, h("span", it.text)))));
+    h("span.mc-ach-t", it.tag ? h("small", it.tag) : null, !single && it.title !== it.tag ? h("b", it.title) : null, h("span", it.text)))));
 }
 /** v9: Nova in the time-of-day sky (the same sky as Today's hero), with rays behind her; extra lines sit under her. */
-function heroNova(size = 96, ...under) {
+function heroNova(size = 96, pet = null, ...under) {
   return h(`div.stage.ui-sky.mc-sky.tod-${todNow()}`, skyLayer(),
-    h("div.mc-hero", h("div.mc-rays", { "aria-hidden": "true" }), h("img.disc.mc-nova", { src: NOVA, alt: "", width: String(size), height: String(size) })),
+    h("div.mc-hero", h("div.mc-rays", { "aria-hidden": "true" }), pet && pet.photo ? h("img.disc.mc-nova", { src: pet.photo, alt: "", width: String(size), height: String(size) })
+      : pet && pet.icon ? h("span.disc.mc-nova.mc-emoji", { "aria-hidden": "true" }, pet.icon)
+        : h("img.disc.mc-nova", { src: NOVA, alt: "", width: String(size), height: String(size) })),
     ...under);
 }
 
@@ -150,7 +152,7 @@ export function celebrate(items, p = null) {
  * quest week or rank-up from this session joins the SAME screen as extra tiles, so nothing stacks.
  * opts: { title, name, line, minutes, mood, xp, bonus, firstToday, more, win } where more() starts 4 more minutes.
  */
-export async function missionComplete(p, before, after, { title, name, line, minutes, mood, xp, bonus, firstToday, more, win } = {}) {
+export async function missionComplete(p, before, after, { title, name, line, minutes, mood, xp, bonus, firstToday, more, win, skillId } = {}) {
   if (S.settings.careOnly) { toast("Session logged. Nice one."); return; }
   if (document.querySelector("dialog.cele[open]")) { celeQueue.push({ items: changes(p, gameOf(p), before, after), p }); return; }
   sound("win");
@@ -166,18 +168,27 @@ export async function missionComplete(p, before, after, { title, name, line, min
     minutes ? h("div.mc-tile.t-time", { "aria-label": `${minutes} minute${minutes === 1 ? "" : "s"}`, style: "--i:1" }, h("span.mc-tile-h", "Time"), h("span.mc-tile-b", h("span.mc-ti", { "aria-hidden": "true" }, "⏱️"), h("span", `${minutes} min`))) : null,
     md ? h("div.mc-tile.t-mood", { "aria-label": `Felt ${md[2]}`, style: "--i:2" }, h("span.mc-tile-h", "Felt"), h("span.mc-tile-b", h("span.mc-ti", { "aria-hidden": "true" }, md[1]), h("span", md[2]))) : null,
   ].filter(Boolean);
+  let progLine = "";
+  const pr = skillId && !p.sample ? gameOf(p).progress[skillId] : null;
+  if (pr && pr.next) {
+    const sk0 = (S.content.SKILLS || []).find((s) => s.id === skillId);
+    const nm = sk0 ? skillName(sk0) : "";
+    const span = pr.need - G.LEVEL_REQ[pr.level];
+    progLine = pr.ready ? `${nm}: ready for the Level ${pr.next} check` : pr.needDay ? `${nm}: one more day for Level ${pr.next}` : `${nm}: ${Math.max(0, span - pr.toGo)} of ${span} to Level ${pr.next}`;
+  }
   const { dlg } = sheet("Mission complete!", (body, close) => {
     put(body,
-      heroNova(112,
+      heroNova(112, p,
         name ? h("p.mc-name", name) : null,
         line || title ? h("div.mc-say", h("p", line || title)) : null),
       tiles.length ? h("div.mc-tiles", { "data-k": "mc-tiles" }, tiles) : null,
+      progLine ? h("p.mc-prog", { "data-k": "mc-prog" }, progLine) : null,
       bonus ? h("p.mc-bonus", `+${bonus} bonus XP (quest or level) 🎯`) : null,
       xp && !p.sample ? xpProgress(p, before) : null,
       items.length ? h("section.mc-wins", { "aria-label": "New wins", "data-k": "mc-wins" }, achievementList(items)) : null,
       ws ? h("div.mc-week", { "aria-label": `This week: ${ws.count} of 3 days` },
         h("span.wk-dots", { "aria-hidden": "true" }, ws.week.map((d) => h(`span.wk-dot${d.on ? ".on" : ""}${d.today ? ".today.pop" : ""}`, d.on ? "✓" : ""))),
-        h("span.small", ws.count >= 3 ? "Week won 🏆" : `${ws.count} of 3 days wins the week`)) : null,
+        h("span.small", ws.count >= 3 ? "Week won 🏆" : `Week: ${ws.count} of 3 days`)) : null,
       firstToday && ws && ws.sticker ? h("div.mc-sticker", h("span.st-e", { "aria-hidden": "true" }, ws.sticker.e), h("span", h("b", `New sticker ${ws.sticker.n}: `), ws.sticker.t)) : null,
       h("div.mc-btns",
         h("button.btn.btn-gold.wide", { type: "button", "data-k": "mc-continue", onclick: close }, "Continue"),
@@ -333,14 +344,13 @@ export async function logSession(p, sk, { minutes, mood, more, mission } = {}) {
   buzz(10);
   const counted = G.sessionCounts(S.events.filter((e) => e.petId === p.id), ev);
   const name = sk ? skillName(sk) : "General practice";
-  const fullName = sk ? sk.title || name : name;
   const msg = counted
     ? more ? `That counts! ${name}.${xpText(before, after, ev)} Want 4 more minutes?` : `Session logged: ${name}.${xpText(before, after, ev)} ${MOOD_LINE[mood] || "I supervised."}`
     : S.events.filter((e) => e.petId === p.id && e.type === "training" && (e.skillId || "general") === (ev.skillId || "general") && G.dayKey(e.at) === G.dayKey(ev.at)).length > G.CAPS.sessions
       ? `Logged: ${name}. Only ${G.CAPS.sessions} sessions per skill count each day, so this one's just for fun. Give that skill a rest.`
       : `Logged: ${name}. Only ${G.CAPS.sessionsPerDay} sessions a day count, so this one's just for fun. Rest is training too.`;
   if (mission && counted) {
-    missionComplete(p, before, after, { title: `${name} · ${minutes || 1} min · ${MOOD_LINE[mood] || "I supervised."}`, name: fullName, line: MOOD_LINE[mood] || "I supervised.", minutes: minutes || 1, mood, xp: Math.min(G.XP.session, Math.max(0, after.trainerXp - before.trainerXp)) || G.XP.session, bonus: Math.max(0, after.trainerXp - before.trainerXp - G.XP.session), firstToday, more,
+    missionComplete(p, before, after, { title: `${name} · ${minutes || 1} min · ${MOOD_LINE[mood] || "I supervised."}`, skillId: sk && sk.id, name, line: MOOD_LINE[mood] || "I supervised.", minutes: minutes || 1, mood, xp: Math.min(G.XP.session, Math.max(0, after.trainerXp - before.trainerXp)) || G.XP.session, bonus: Math.max(0, after.trainerXp - before.trainerXp - G.XP.session), firstToday, more,
       win: { kind: "session", title: name, sub: `${minutes || 1} min together`, emoji: "🎯" } });
     return ev;
   }
@@ -369,7 +379,7 @@ export function startSession(p, sk, { seconds } = {}) {
   UI.challenge = null;
   let t0 = Date.now(), pausedAt = 0, pausedFor = 0, timer = 0, lastMin = -1, over = false;
   const elapsed = () => (pausedAt || Date.now()) - t0 - pausedFor;
-  sheet(S.settings.skipTimer ? `Log ${skillName(sk)}` : one ? `${skillName(sk)}: your 1-minute win` : `${skillName(sk)}: ${sk.minutes || 5}-minute session`, (body, close) => {
+  sheet(S.settings.skipTimer ? `Log ${skillName(sk)}` : one ? `${skillName(sk)} · 1 min` : `${skillName(sk)} · ${sk.minutes || 5} min`, (body, close) => {
     // A ring that fills as the time runs. No dead buttons: "Done" only appears once it does something (after 1 minute);
     // the 1-minute win simply ends by itself and asks how it went.
     const R = 54, C = 2 * Math.PI * R;
@@ -452,7 +462,7 @@ export function startSession(p, sk, { seconds } = {}) {
       moodBox,
       EASY[sk.id] ? h("details.more-box", { open: one }, h("summary", "Simple steps"), h("ol.steps-list.timer-steps", EASY[sk.id].steps.map((s) => h("li", s))))
         : sk.steps && sk.steps.length ? h("details.more-box", h("summary", "Steps"), h("ol.steps-list.timer-steps", sk.steps.map((s) => h("li", s)))) : null,
-      h("p.small.muted", "Closing this logs nothing. Treats, toys and praise only."));
+      h("p.small.muted", "Treats, toys, praise."));
     if (S.settings.skipTimer) logAfter(); // More → "Skip the timer": straight to logging
     else { timer = setInterval(tick, 250); tick(); }
   }, { onClose: () => clearInterval(timer) });

@@ -70,7 +70,7 @@ export function foodSection(main, p) {
         current.note ? h("p.small.muted", current.note) : null,
         h("div.card-actions",
           h("button.btn.btn-blue.sm", { type: "button", "data-k": "change-food", onclick: () => foodSheet() }, "Change food")))
-        : emptyState(`What does ${p.name} eat? Add the food you use now, so you (and your vet) know when it changed.`,
+        : emptyState(`What does ${p.name} eat?`,
           h("button.btn.btn-blue.sm", { type: "button", "data-k": "change-food", onclick: () => foodSheet() }, "Add current food"))),
     h("section.sec", { "aria-labelledby": "h-treats" },
       h("div.sec-row", h("h2.sec-title", { id: "h-treats" }, "Treats"),

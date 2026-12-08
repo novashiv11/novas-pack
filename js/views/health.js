@@ -26,7 +26,7 @@ export function health(main, arg) {
   const home = seg === "care" && !sub;
   put(main,
     sampleStrip(p),
-    home ? healthHero(p, items, logsOf(p.id)) : pageHead("Health", seg === "unwell" ? null : novaSays(p, items, logsOf(p.id))),
+    home ? healthHero(p, items) : pageHead("Health"),
     alertCard(healthAlerts(p, now), p),
     h("nav.seg.seg-nav.hv-seg", { "aria-label": "Health sections" }, SEGS.map(([k, label, e]) =>
       h("a", { href: k === "care" ? "#/health" : `#/health/${k}`, "aria-current": k === seg ? "page" : null, "data-k": `seg-${k}` },
@@ -55,21 +55,10 @@ const TILES = [
   ["med", "Medicine", logMed],
 ];
 
-function novaSays(p, items, logs) {
-  const line = (...kids) => h("p.nova-line.hv-bubble", h("img.disc.nova-face", { src: NOVA, alt: "", width: "36", height: "36" }), h("span.hv-say", h("span.vh", "Nova says: "), ...kids));
-  if (healthAlerts(p, Date.now()).length) return line("First things first: see the vet card below.");
-  if (!p.sample && !logs.length) return line(`Log ${p.name}${/s$/i.test(p.name) ? "'" : "'s"} last meal. One tap.`);
-  const hasRecords = S.records.some((r) => r.petId === p.id);
-  if (!p.sample && !hasRecords && logs.length <= 5) return line("Add vaccines next? It's how I know what's due.");
-  if (items.some((it) => (it.kind === "med" ? it.st.overdue : it.st.state === "overdue"))) return line("Something's late. I'm not judging. Much.");
-  if (items.length) return line(`${items.length === 1 ? "One thing" : `${items.length} things`} due soon. I'm keeping count.`);
-  return line("Nothing due. I checked twice.");
-}
-
 const isLate = (it) => (it.kind === "med" ? it.st.overdue : it.st.state === "overdue");
 
 /** The health home's hero: the pet in a calm sky, with one line on what's due (real data only). */
-function healthHero(p, items, logs) {
+function healthHero(p, items) {
   const n = items.length, lateN = items.filter(isLate).length;
   const today = isoDate();
   const next = currentRecords(p.id).filter((r) => r.nextDue && r.nextDue > today && !isDueish(recordStatus(r)))
@@ -80,7 +69,7 @@ function healthHero(p, items, logs) {
   const status = n ? (n === 1 ? "1 thing due" : `${n} things due`) : "All caught up";
   const sub = n ? (lateN ? `${lateN === 1 ? "1 is" : `${lateN} are`} past the date. One tap each below.` : "One tap each below.")
     : next ? `Next: ${next.name}, ${fmtDate(next.nextDue, { day: "numeric", month: "short" })}`
-      : S.records.some((r) => r.petId === p.id) ? "Nothing coming up soon." : "Add vaccines to see what's due.";
+      : S.records.some((r) => r.petId === p.id) ? "Nothing coming up soon." : "Add vaccines";
   return h(`section.stage.hv-hero.tod-${timeOfDay()}${n ? ".due" : ".clear"}`, { "aria-labelledby": "page-title" },
     h("span.st-sky", { "aria-hidden": "true" }, h("span.st-sun"), h("span.st-cloud.c1")),
     h("div.hh-row",
@@ -88,8 +77,7 @@ function healthHero(p, items, logs) {
       h("div.hh-t",
         h("h1.hh-title", { id: "page-title", tabindex: "-1" }, h("span.vh", "Health: "), `${p.name}${/s$/i.test(p.name) ? "'" : "'s"} health`),
         h("p.hh-status", status),
-        h("p.hh-sub", sub))),
-    novaSays(p, items, logs));
+        h("p.hh-sub", sub))));
 }
 
 function dashboard(main, p, items, now) {
@@ -106,17 +94,17 @@ function dashboard(main, p, items, now) {
     h("section.sec.ql-sec", { "aria-labelledby": "ql-h" },
       h("h2.sec-title.vh", { id: "ql-h" }, "Quick log"),
       h("div.ql-grid", TILES.map(([type, label, fn]) => tile(p, type, label, fn)))),
-    dueSection(items, !recs.length, p),
+    dueSection(items, p),
     h("section.sec", { "aria-labelledby": "ov-h" },
-      h("h2.sec-title", { id: "ov-h" }, "At a glance"),
+      h("h2.sec-title.vh", { id: "ov-h" }, "At a glance"),
       h("div.hv-grid",
         h("a.hv-tile.hv-wide", { href: "#/health/weight", "data-k": "hv-weight" },
           h("span.hv-tile-top", h("span.hv-badge", { "aria-hidden": "true" }, "⚖️"), h("span.hv-tile-l", "Weight"), chevron()),
           weights.length
             ? [h("span.hv-tile-v", fmtWeight(weights[0].kg, u)),
               h("span.hv-tile-s", change || `Weighed ${fmtDate(weights[0].at, { day: "numeric", month: "short" })}`),
-              weights.length > 1 ? sparkline(weights.slice(0, 12).reverse(), u) : h("span.hv-tile-s.hv-hint", "Weigh in once a month to see a trend.")]
-            : [h("span.hv-tile-v.hv-none", "Not weighed yet"), h("span.hv-tile-s", "Weigh in once a month.")]),
+              weights.length > 1 ? sparkline(weights.slice(0, 12).reverse(), u) : null]
+            : [h("span.hv-tile-v.hv-none", "Not weighed yet"), null]),
         h("a.hv-tile.hv-wide", { href: "#/health/poop", "data-k": "hv-poop" },
           h("span.hv-tile-top", h("span.hv-badge", { "aria-hidden": "true" }, "💩"), h("span.hv-tile-l", "Poop this week"), chevron()),
           h("span.hv-tile-s", weekTotal ? `${weekTotal} poop${weekTotal === 1 ? "" : "s"} in 7 days` : "Nothing logged this week"),
@@ -187,15 +175,8 @@ function weightChange(list, u) {
   return `${d >= 0 ? "+" : "−"}${Math.abs(u === "g" ? Math.round(d) : Math.round(d * 10) / 10)} ${u} since ${fmtDate(prev.at, { day: "numeric", month: "short" })}`;
 }
 
-function dueSection(items, noRecords, p) {
-  if (!items.length) {
-    return h("section.sec", { "aria-labelledby": "due-h" },
-      h("h2.sec-title", { id: "due-h" }, "Due soon"),
-      h("div.hv-clear",
-        h("span.hv-clear-tick", { "aria-hidden": "true" }, "✓"),
-        h("div.hv-clear-body", h("b", "All caught up"), h("p.small.muted", "Nothing due right now. Dates show here when they get close.")),
-        noRecords ? h("a.btn.btn-line.sm", { href: "#/health/vaccines", "data-k": "hv-add-first" }, "Add vaccines") : null));
-  }
+function dueSection(items, p) {
+  if (!items.length) return null;
   return h("section.sec", { "aria-labelledby": "due-h" },
     h("div.sec-row", h("h2.sec-title", { id: "due-h" }, "Due soon"), h("span.pill.today", `${items.length} to do`)),
     h("ul.due-list", items.map((it) => dueCard(p, it))));
@@ -247,14 +228,14 @@ function todayDiary(p, now) {
 // ---------- poop log ----------
 /** Poops per day for the last 7 days. mini: the dashboard version (inside a link, so a bit smaller). */
 function weekStrip(p, week, mini = false) {
-  return h(`ol.week-strip.hv-week${mini ? ".mini" : ""}`, { "aria-label": "Poops in the last 7 days" }, week.map((d, i) => {
+  return h(`ol.week-strip.hv-week${mini ? ".mini" : ""}`, mini ? { "aria-hidden": "true" } : { "aria-label": "Poops in the last 7 days" }, week.map((d, i) => {
     const label = new Date(d.day).toLocaleDateString(undefined, { weekday: "short" });
     const s = scaleFor(d.worst, p.id);
     const desc = `${new Date(d.day).toLocaleDateString(undefined, { weekday: "long" })}: ${d.count} poop${d.count === 1 ? "" : "s"}${d.flagged ? ", something unusual noted" : ""}${d.count && s ? `, least typical: ${s.label}` : ""}`;
     return h(`li.ws-day${d.flagged ? ".flag" : ""}${d.count && d.worst !== 3 && d.worst !== 2 ? ".off" : ""}${d.count ? ".has" : ""}${i === week.length - 1 ? ".today" : ""}`,
       h("span.ws-l", { "aria-hidden": "true" }, label),
       h("span.ws-n", { "aria-hidden": "true" }, d.count ? String(d.count) : "·"),
-      h("span.vh", desc));
+      mini ? null : h("span.vh", desc));
   }));
 }
 
@@ -316,15 +297,12 @@ function vetBar(p) {
   if (!tel && !emTel) {
     return h("div.hv-vetbar",
       h("span.hv-badge", { "aria-hidden": "true" }, "☎️"),
-      h("div.hv-vetbar-body", h("b", "Your vet's number"), h("p.small.muted", "Add it once, and it's one tap away when it matters.")),
+      h("div.hv-vetbar-body", h("b", "Your vet's number"), h("p.small.muted", "One tap when it matters.")),
       h("a.btn.btn-line.sm", { href: "#/more/profile", "data-k": "uw-add-vet" }, "Add number"));
   }
-  return h("div.hv-vetbar",
-    h("span.hv-badge", { "aria-hidden": "true" }, "☎️"),
-    h("div.hv-vetbar-body", h("b", v.name || "Your vet"), h("p.small.muted", tel ? v.phone : "Emergency vet")),
-    h("div.hv-vetbar-calls",
-      tel ? h("a.btn.btn-blue.sm", { href: tel, "data-k": "uw-call" }, "Call", h("span.vh", ` ${v.name || "your vet"}`)) : null,
-      emTel ? h(`a.btn.${tel ? "btn-line" : "btn-blue"}.sm`, { href: emTel, "data-k": "uw-call-em" }, "Emergency", h("span.vh", " vet")) : null));
+  return h("div.hv-vetbar.hv-vetcall",
+    tel ? h("a.btn.btn-line", { href: tel, "data-k": "uw-call" }, em("📞"), " Call vet", h("span.vh", ` ${v.name || ""}`)) : null,
+    emTel ? h("a.btn.btn-line", { href: emTel, "data-k": "uw-call-em" }, "Emergency", h("span.vh", " vet")) : null);
 }
 
 function unwellSection(main, p) {
@@ -408,15 +386,13 @@ function unwellSection(main, p) {
 
   showPicker();
   put(main,
-    h("div.hv-uwtop",
-      h("p.nova-line.hv-bubble", h("img.disc.nova-face", { src: NOVA, alt: "", width: "36", height: "36" }),
-        h("span.hv-say", h("span.vh", "Nova says: "), "Tell me what you've noticed. If it needs a vet, I'll say so straight away. I don't diagnose: your vet does.")),
-      vetBar(p)),
+    h("p.hv-lead", "Pick what you see. We'll say if it's vet time."),
     root,
+    vetBar(p),
     h("section.sec", { "aria-labelledby": "un-h" },
       h("h2.sec-title", { id: "un-h" }, "Unwell notes, last 30 days"),
       notes.length ? h("div.card.hv-listcard", eventList(notes, (e) => eventSheet("symptom", e), { showDay: true, single: true })) : emptyState("Nothing logged. Long may it last.")),
-    redFlags(true));
+    redFlags(false));
 }
 
 const pillFor = (st) => (st.state === "overdue" ? ["overdue", dueText(st)] : st.state === "today" ? ["today", "Due today"] : st.state === "soon" ? ["soon", dueText(st)] : st.state === "later" ? ["ok", "Up to date"] : ["none", "No next date"]);
@@ -469,9 +445,9 @@ function recCard(p, r) {
 function careRoutine(p) {
   const tasks = careTasksFor(p);
   if (!tasks.length) return null;
-  return h("section.sec", { id: "care", "aria-labelledby": "h-care" },
-    h("h2.sec-title", { id: "h-care" }, "Care routine"),
-    h("p.small.muted", "Suggestions only. Track the ones you do, and they show in Due soon when they come round."),
+  return h("details.more-box.hv-care-fold", { id: "care" },
+    h("summary", "Care routine"),
+    h("p.small.muted", "Track the ones you do."),
     h("ul.cards.hv-care", tasks.map((t) => {
       const cs = careStatus(p, t);
       const pill = cs ? pillFor(cs.st) : ["none", "Not tracked"];

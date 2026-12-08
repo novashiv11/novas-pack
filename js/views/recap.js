@@ -29,7 +29,7 @@ export function weekRecap(p, offset = 0) {
 
 const LINE = (n, name) => n >= 6 ? `${n} days out of 7. ${name} has the best human in the pack. I said what I said.`
   : n >= 3 ? `${n} days together. That's a week won. ${name} noticed every one.`
-    : n ? `${n} ${n === 1 ? "day" : "days"} together. Small weeks count too. Monday is a fresh start.` : "";
+    : n ? `${n} ${n === 1 ? "day" : "days"} together. Monday's a fresh start.` : "";
 
 function tiles(r) {
   return [["🗓️", `${r.days}/7`, "Days together"], ["🚶", r.walks, "Walks"], ["🍽️", r.meals, "Meals"], ["🧶", r.play, "Play"],

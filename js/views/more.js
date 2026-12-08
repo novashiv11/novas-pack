@@ -238,7 +238,6 @@ function memories(main) {
       h("img.disc.nova-face", { src: NOVA, alt: "", width: "56", height: "56" }),
       h("p.mem-empty-t", "No photos yet."),
       h("p", "Add a photo after a walk: tap 📷 on the toast."),
-      h("p.small.muted", "Games, training and Adventure Book stamps can have photos too. They stay on this phone."),
       h("a.btn.btn-blue.wide", { href: "#/home", "data-k": "mem-today" }, "Go to Today")));
 }
 
@@ -259,7 +258,7 @@ function jar(main) {
       counts[i] ? h("p.stk-line", s.t) : h("p.stk-line", `Comes on your day ${i + 1} of showing up.`),
       counts[i]
         ? h("p.small.muted", `Earned ${fmtDate(dates[i])}${counts[i] > 1 ? ` · and ${counts[i] - 1} more time${counts[i] === 2 ? "" : "s"}` : ""}`)
-        : h("p.small.muted", "Any real time together counts: training, a walk, brushing, a stamp, or the 1-minute tick. Never lost, never bought.")));
+        : h("p.small.muted", "Any real time together counts.")));
   });
   put(main,
     back("Nova's treat jar"),
@@ -267,7 +266,7 @@ function jar(main) {
     h("section.stk-sum", { "aria-label": "Sticker album progress" },
       h("div.stk-sum-top", h("b.stk-big", `${got}`), h("span", ` of ${n} stickers`)),
       bar(got / n, "Stickers collected"),
-      h("p.small.muted", `${dates.length} day${dates.length === 1 ? "" : "s"} of showing up. One sticker for each day you spend a minute together. Never lost, never bought.`)),
+      h("p.small.muted", `${dates.length} day${dates.length === 1 ? "" : "s"} together. One sticker a day.`)),
     // v9: a collectible album, six stickers to a page; a full page gets a gold "Page complete" ribbon.
     pages.map((pg, pi) => {
       const have = pg.filter(({ i }) => counts[i]).length;
@@ -326,9 +325,7 @@ function badges(main) {
     h("section.bd-sum", { "aria-label": "Badge progress" },
       h("div.bd-sum-top", h("b.bd-big", String(earned)), h("span", ` of ${a.badges.length} badges`)),
       bar(earned / Math.max(1, a.badges.length), "Badges earned"),
-      h("p.nova-line", novaFace(28), h("span", p.species === "dog"
-        ? "Real milestones only. A skill badge means it works in the garden."
-        : `Real milestones only, for ${p.name}. More ${p.species === "cat" ? "cat" : "pet"} badges are coming soon.`))),
+      p.species === "dog" ? null : h("p.small.muted", `More ${p.species === "cat" ? "cat" : "pet"} badges are coming soon.`)),
     group("milestone", "Milestones"),
     group("skill", "Skill badges"));
 }

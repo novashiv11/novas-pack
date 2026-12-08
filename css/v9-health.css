@@ -133,3 +133,10 @@ details.hv-guide{border:0;border-radius:20px;background:var(--surface);box-shado
   .hv-paper .sum-head{margin:0;padding:0 0 12px;background:none}
   .hv-paper .sum-note{background:none;padding:0}
 }
+
+/* v14: Health hub, Unwell */
+.hv-lead{margin:4px 0 8px;font-weight:600;color:var(--ink)}
+.hv-vetcall{margin-top:10px;display:flex;gap:8px}
+.hv-vetcall .btn{flex:1 1 0;min-height:48px}
+.hv-care-fold{margin-top:12px}
+.hv-care-fold > summary{min-height:48px;display:flex;align-items:center;font-family:var(--f-display);font-weight:800}

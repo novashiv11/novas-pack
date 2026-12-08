@@ -101,7 +101,7 @@ function composer(today, entry) {
   h("div.jr-ask", novaFace(44),
     h("div.jb.jb-nova",
       h("label", { for: id }, "What went well today?"),
-      h("span.small", "Small counts. Do it for them, and for you."))),
+      h("span.small", "One line is plenty."))),
   h("div.jr-box", ta, h("div.jr-box-foot", h("span.small.muted", em("🔒"), " Private, on this device"), count)),
   err,
   h("button.btn.btn-blue.wide", { type: "submit", "data-k": "jr-save" }, entry ? "Update today's line" : "Save my line"),
