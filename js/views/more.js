@@ -11,7 +11,8 @@ import { installCard, isStandalone } from "../install.js";
 import { openPetSheet, speciesOf, segmented, deletePetFlow, adoptSampleFlow, unarchivePet, TYPES, eventSheet } from "../forms.js";
 import { subBar, avatar, chevron, sampleStrip, emptyState, NOVA } from "./parts.js";
 import { gameOf, trainerFor } from "./gameui.js";
-import { openPartnerCard } from "../sharecard.js";
+// The share-card code (canvas drawing) loads only when someone shares.
+const openPartnerCard = (...args) => import("../sharecard.js").then((m) => m.openPartnerCard(...args));
 import { sound } from "../sound.js";
 import { recapSheet } from "./recap.js";
 import { timeOfDay } from "./today.js";

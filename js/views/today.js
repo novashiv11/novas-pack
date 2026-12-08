@@ -381,6 +381,7 @@ let soFarAll = false;
 export function todaySoFar(p) {
   const full = S.events.filter((e) => e.petId === p.id && e.at >= startOfDay()).sort((a, b) => b.at - a.at);
   const list = soFarAll ? full : full.slice(0, 3);
+  if (!full.length) return null; // nothing yet: the list above already says what to do
   return h("section.sec.td-log", { "aria-labelledby": "tsf-h" },
     h("h2.sec-title", { id: "tsf-h" }, "Today so far"),
     list.length ? eventList(list, (e) => (e.type === "symptom" ? unwellSheet(e) : eventSheet(e.type, e)))

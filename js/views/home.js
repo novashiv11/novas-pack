@@ -9,7 +9,8 @@ import { healthAlerts, backupDue, dueItems, dueText } from "../logic.js";
 import { speciesOf, openPetSheet, markGiven, doneRecord } from "../forms.js";
 import { sampleStrip, alertCard, avatar, chevron } from "./parts.js";
 import { gameOf, trainerFor, bar, ring } from "./gameui.js";
-import { openPartnerCard } from "../sharecard.js";
+// The share-card code (canvas drawing) loads only when someone shares.
+const openPartnerCard = (...args) => import("../sharecard.js").then((m) => m.openPartnerCard(...args));
 import { exportBackup } from "./more.js";
 import { installCard } from "../install.js";
 import { recapCard } from "./recap.js";
@@ -44,6 +45,7 @@ export function home(main) {
 const EV_CAT = { meal: "meals", treat: "meals", walk: "walk", play: "play", training: "train", poop: "poop", eggs: "eggs", med: "med", symptom: "med", vet: "train", weight: "own", care: "own", task: "own" };
 function soFar(p) {
   const sec = todaySoFar(p);
+  if (!sec) return null; // nothing logged yet today
   sec.classList.add("hm-sofar");
   const rows = sec.querySelectorAll(".tl-row[data-k^='ev-']");
   if (rows.length) {

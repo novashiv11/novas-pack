@@ -87,7 +87,7 @@ export function foodSection(main, p) {
           h("button.hv-treat-edit", { type: "button", "data-k": `edit-${t.id}`, onclick: () => treatSheet(t) },
             h("span", { "aria-hidden": "true" }, "✎"), h("span.vh", `Edit ${t.name}`)));
       }))
-        : emptyState("No treats listed. Add the ones you use, and switch them off when you stop."),
+        : h("p.small.muted", "No treats listed yet."),
     ),
     h("section.hv-warn", { "aria-labelledby": "h-allergy" },
       h("div.hv-warn-head",
@@ -101,7 +101,7 @@ export function foodSection(main, p) {
           h("button.btn.btn-line.sm", { type: "button", "data-k": "f-treat", onclick: logTreat }, em("🦴"), " Log treat"))),
       log.length ? [h("p.small.muted", `${meals} meal${meals === 1 ? "" : "s"} and ${treatLogs} treat${treatLogs === 1 ? "" : "s"} logged`),
         h("div.card.hv-listcard", eventList(log, (e) => eventSheet(e.type, e), { showDay: true }))]
-        : emptyState("No meals or treats logged this week.")),
+        : h("p.small.muted", "No meals or treats logged this week.")),
     feedingGuide(p),
     past.length ? h("section.sec", { "aria-labelledby": "h-fh" },
       h("h2.sec-title", { id: "h-fh" }, "Food history"),

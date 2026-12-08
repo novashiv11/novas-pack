@@ -105,7 +105,7 @@ function knowLine(p) {
   if (!p || p.sample) return null;
   const t = p.traits ? traitTips(p) : null;
   return h("a.know-line", { href: "#/know", "data-k": "know-open" }, h("span.know-e", { "aria-hidden": "true" }, "🧭"),
-    h("span.know-t", h("b", t ? `${p.name}'s plan · ${t.minutes}-min sessions` : `Get to know ${p.name}`), h("span", t ? t.rewards : "1 minute: what they love, how they learn")), chevron());
+    h("span.know-t", h("b", t ? `${p.name}'s plan · ${t.minutes}-min sessions` : `Get to know ${p.name}`), h("span", t ? (Date.now() - (p.traitsAt || 0) > 90 * 864e5 ? `It's been a while: is this still ${p.name}? Tap to update` : t.rewards) : "1 minute: what they love, how they learn")), chevron());
 }
 
 /** The partner's level at the top of the path: "Bran · Level 3 · 40 XP to next", with a gold bar (XP is a reward). */
