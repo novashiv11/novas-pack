@@ -239,3 +239,4 @@
 .welcome .wel-links a,.welcome .wel-links summary{display:inline-flex;align-items:center;min-height:44px;color:var(--spruce);font-weight:600;text-decoration:none;cursor:pointer}
 .welcome .wel-links details{flex:1 1 100%;text-align:center}
 .welcome .wel-links details[open]{text-align:left}
+.ob-know{display:block;margin:10px auto 0;min-height:44px;font-weight:800}

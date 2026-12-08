@@ -195,7 +195,9 @@ function welcomeMoment(main, p) {
       h("p.ob-w-eyebrow", "You're in"),
       h("h1.ob-h", { id: "page-title", tabindex: "-1" }, `Welcome to the pack, ${p.name}!`),
       novaSay("Everyone's welcome in the pack. Now, today's list. I'll supervise.", "proud")),
-    h("div.ob-foot", h("button.btn.btn-blue.wide.ob-next", { type: "button", "data-k": "ob-next", onclick: () => location.replace("#/home") }, `Start ${p.name}'s day`))));
+    h("div.ob-foot", h("button.btn.btn-blue.wide.ob-next", { type: "button", "data-k": "ob-next", onclick: () => location.replace("#/home") }, `Start ${p.name}'s day`),
+      // Optional, never forced: one minute about what they love sets this week's skill and session length.
+      h("button.linkish.ob-know", { type: "button", "data-k": "ob-know", onclick: () => location.replace("#/know") }, `Tell me about ${p.name} · 1 min`))));
   if (motionOK()) requestAnimationFrame(() => requestAnimationFrame(() => ring.setRing(1))); else ring.setRing(1);
   sound("win");
   buzz(25);
