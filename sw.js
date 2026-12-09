@@ -4,7 +4,7 @@
 // A new version downloads every file in ASSETS in the background, all or nothing, then waits. The app shows
 // "Update ready"; tapping it sends SKIP_WAITING, this worker takes over and the page reloads. Until then the app keeps
 // running the version it started with, so old and new files are never mixed. ASSETS must list only files that exist.
-const VERSION = "2026-12-08-v14-10";
+const VERSION = "2026-12-09-v15-1";
 const CACHE = `novas-pack-${VERSION}`;
 const CLIPS = "novas-pack-clips";
 
@@ -82,3 +82,50 @@ async function clip(req) {
   if (hit) return req.method === "HEAD" ? new Response(null, { status: 200, headers: hit.headers }) : hit;
   return new Response(null, { status: 204 });
 }
+
+// ---------- v15 daily nudge (opt-in, Android installed app only; nothing leaves the phone) ----------
+// More → "Daily nudge" registers a periodic sync. When the phone wakes the app (it decides when, roughly daily),
+// we look on this phone only: if nothing was logged today and it's evening, one kind notification. Never guilt.
+function idb(op) {
+  return new Promise((resolve) => {
+    const open = indexedDB.open("novas-pack");
+    open.onerror = () => resolve(null);
+    open.onsuccess = () => { try { op(open.result, resolve); } catch { resolve(null); } };
+  });
+}
+const getAll = (db, store) => new Promise((res) => { try { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); } catch { res([]); } });
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag !== "daily-nudge") return;
+  event.waitUntil((async () => {
+    const now = new Date();
+    if (now.getHours() < 17 || now.getHours() >= 22) return; // evenings only
+    if (self.Notification && Notification.permission !== "granted") return; // switched off in the phone's settings
+    const data = await idb(async (db, done) => {
+      const [pets, events, settings] = await Promise.all([getAll(db, "pets"), getAll(db, "events"), getAll(db, "settings")]);
+      done({ pets, events, settings });
+    });
+    if (!data) return;
+    const set = Object.fromEntries(data.settings.map((s) => [s.key, s.value]));
+    if (!set.dailyNudge) return;
+    const day = new Date(now); day.setHours(0, 0, 0, 0);
+    const today = `${day.getFullYear()}-${day.getMonth() + 1}-${day.getDate()}`; // local date
+    if (set.nudgedOn === today) return;
+    const pet = data.pets.find((p) => !p.sample && !p.archivedAt && p.id === set.currentPet) || data.pets.find((p) => !p.sample && !p.archivedAt);
+    if (!pet) return;
+    if (data.events.some((e) => e.petId === pet.id && e.at >= day.getTime())) return; // already showed up today
+    await idb((db, done) => { const tx = db.transaction("settings", "readwrite"); tx.objectStore("settings").put({ key: "nudgedOn", value: today }); tx.oncomplete = () => done(); tx.onerror = () => done(); });
+    await self.registration.showNotification(`${pet.name}'s evening`, {
+      body: "A walk, a meal, a minute of play: one tap is enough. Or just enjoy the evening.",
+      icon: "img/icons/icon-192.png", badge: "img/icons/icon-192.png", tag: "daily-nudge", data: { url: "./#/home" },
+    });
+  })());
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "./#/home";
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const open = all.find((c) => c.url.startsWith(self.registration.scope));
+    if (open) { await open.focus(); open.navigate && open.navigate(url); } else await self.clients.openWindow(url);
+  })());
+});

@@ -79,6 +79,30 @@ function hero(p) {
       h("span.mh-stat-e", { "aria-hidden": "true" }, e), h("b.mh-stat-n", n), h("span.mh-stat-l", label))))));
 }
 
+/** Daily nudge (opt-in): a periodic sync the phone runs about once a day, and a notification only if nothing was
+ *  logged by evening. Works in the installed app on Android Chrome; elsewhere we say so and suggest the calendar. */
+async function toggleNudge() {
+  if (S.settings.dailyNudge) {
+    try { const reg = await navigator.serviceWorker.ready; if (reg.periodicSync) await reg.periodicSync.unregister("daily-nudge"); } catch { /* fine */ }
+    await setSetting("dailyNudge", false, { quiet: false });
+    toast("Daily nudge off.");
+    return;
+  }
+  try {
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.ready : null;
+    if (!reg || !reg.periodicSync || !("Notification" in window)) throw new Error("unsupported");
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("Notifications are off for this app. You can allow them in your phone's settings."); return; }
+    const st = await navigator.permissions.query({ name: "periodic-background-sync" });
+    if (st.state !== "granted") throw new Error("not installed");
+    await reg.periodicSync.register("daily-nudge", { minInterval: 12 * 60 * 60 * 1000 });
+    await setSetting("dailyNudge", true, { quiet: false });
+    toast("Daily nudge on. Evenings only, and only if nothing's logged. Your phone picks the exact time.");
+  } catch {
+    toast("This phone can't do it yet (it needs the installed app on Android). Use \"Nudge time\" for a calendar reminder instead.");
+  }
+}
+
 export function more(main, arg) {
   if (PAGES[arg]) { PAGES[arg](main); return; }
   const p = pet();
@@ -122,6 +146,8 @@ export function more(main, arg) {
         await setSetting("careOnly", on, { quiet: false });
         toast(on ? "Care diary only: levels, quests and stickers are hidden. Your logs keep counting if you switch back." : "The game is back. Everything you logged still counts.");
       } }, ...inner("🧺", "t-blue", "Care diary only", "", "Hide levels, quests and stickers"), h("span.set-sw", { "aria-hidden": "true" }))),
+      h("li", h("button.set-row", { type: "button", role: "switch", "aria-checked": String(!!S.settings.dailyNudge), "data-k": "m-nudge", onclick: () => toggleNudge() },
+        ...inner("🔔", "t-gold", "Daily nudge", "", "Android app: one kind evening note if nothing's logged"), h("span.set-sw", { "aria-hidden": "true" }))),
       h("li", h("button.set-row", { type: "button", role: "switch", "aria-checked": String(!!S.settings.skipTimer), "data-k": "m-skip-timer", onclick: async () => {
         buzz();
         await setSetting("skipTimer", !S.settings.skipTimer, { quiet: false });
