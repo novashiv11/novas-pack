@@ -168,6 +168,11 @@ export function more(main, arg) {
       row("🔒", "t-blue", "Privacy", "", "privacy.html", "m-privacy"),
       btnRow("🌧️", "t-tan", "If things feel heavy", "", heavy, "m-heavy"),
       S.content.SOURCES.length ? row("📚", "t-tan", "Where the info comes from", "", "#/more/sources", "m-sources") : null,
+      h("li", h("button.set-row", { type: "button", "data-k": "m-invite", onclick: async () => {
+        const data = { title: "Nova's Pack", text: "A free, private app for your pet's day and training. No account needed.", url: "https://novashiv11.github.io/novas-pack/" };
+        try { if (navigator.share) { await navigator.share(data); return; } } catch { return; } // cancelled
+        try { await navigator.clipboard.writeText(`${data.text} ${data.url}`); toast("Link copied. Paste it anywhere."); } catch { toast(data.url); }
+      } }, ...inner("💌", "t-tan", "Tell a friend", "", "Share the app link"), chevron())),
       h("li", h("a.set-row", { href: "https://ig.me/m/novathehumanhandler", rel: "noopener", "data-k": "m-feedback" }, ...inner("💬", "t-blue", "Send feedback", "", "Ideas or bugs? DM Nova on Instagram"), chevron())),
       h("li", h("a.set-row", { href: "https://www.instagram.com/novathehumanhandler/", rel: "noopener" }, ...inner("📸", "t-gold", "Follow Nova on Instagram"), chevron()))),
     group("g-del", "Delete",

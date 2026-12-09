@@ -1,10 +1,26 @@
 # Nova's Pack
 
-**Nova's Pack: Level up together.** A free, private app (installable from the website) that turns real-life training, walks and adventures with your dog into levels, skills, badges and an Adventure Book, while you grow too: Trainer ranks, short lessons and a "Do it for them" daily habit. A small Health tab keeps vaccines, medicines, food and poop. Everyone's welcome in the pack. Hosted by Nova, a young German Shepherd and professional human handler ([@novathehumanhandler](https://www.instagram.com/novathehumanhandler/)). Worldwide, online.
+**Nova's Pack: level up together.** A free, private app for everyone who loves animals. Log your pet's day in one tap, train with short reward-based sessions, keep health records, and watch real progress add up. No account, no ads, and your data stays on your phone.
 
-Created by **Shiv** ([@novashiv11](https://github.com/novashiv11)) and Nova. See [CREDITS.md](CREDITS.md).
+Created by **Shiv** ([@novashiv11](https://github.com/novashiv11)) and Nova, a German Shepherd ([@novathehumanhandler](https://www.instagram.com/novathehumanhandler/)). See [CREDITS.md](CREDITS.md).
 
-Live app: https://novashiv11.github.io/novas-pack/ (open in Chrome or Safari, then install to your home screen).
+**Live app:** https://novashiv11.github.io/novas-pack/ (open it in Chrome or Safari, then add it to your home screen). Android APK: [releases](https://github.com/novashiv11/novas-pack/releases/tag/android).
+
+## What it does
+- **Today:** your pet's real day as a checklist (meals, walk, play, training, medicines, your own items). One tap logs it, and it learns when things usually happen. Your own photos become Memories.
+- **Train:**
+  - Reward-based skills for dogs (including 12 advanced ones), cats and rabbits, each with drawn step pictures and honest level checks.
+  - Challenge mode (distance, duration, distraction) and 16 short Academy lessons.
+  - **Know your pet:** what motivates them, which sets the rewards, session length and first skills.
+- **Health:**
+  - Vaccines, preventives and medicines with reminders.
+  - Food, poop and weight logs, and a vet summary.
+  - A calm, vet-first "Unwell" checklist. It never diagnoses and never gives doses.
+- **Share:**
+  - "Today's story" and the week recap as Instagram-ready cards.
+  - A Pack Card.
+  - XP is never earned for sharing.
+- **Private by design:** data lives on the device (IndexedDB), with backup, export and delete. There's no server, no tracking and a strict Content-Security-Policy. An optional daily nudge (Android) runs on the phone.
 
 ## What's here
 
@@ -14,14 +30,14 @@ Live app: https://novashiv11.github.io/novas-pack/ (open in Chrome or Safari, th
 | `android/` | The Android app (opens the web app full screen). See `docs/android-app.md`. |
 | `clips/` | Training clips: add `<skill-id>.mp4` (e.g. `recall.mp4`) and they appear in the app. |
 | `privacy.html` | Full privacy notice. |
-| `site.css`, `site.js` | Shared styles; `site.js` holds the Discord invite link (the only setting), the challenge rotation and the streak logic. |
+| `site.css`, `site.js` | Shared styles; `site.js` holds the Pack Card challenge rotation and streak logic. |
 | `img/` | Nova's photos in use, the share image (`og-level-up.jpg`, made from `docs/og-src.html`), the Nova illustration and the QR code (`brand/`). |
 | `fonts/` | Self-hosted Bricolage Grotesque and Plus Jakarta Sans (SIL Open Font License). |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Site icons. |
 | `card.html`, `card.js` | Pack Card maker (runs on the visitor's device). |
-| `docs/global-plan.md` | **The plan**: where, how, when, how much; Discord setup; launch content. |
+| `docs/STATUS.md` | What's live, what's next, and what's waiting on Shiv. |
 | `docs/decisions.md` | Decision log and open items for Shiv. |
-| `_archive/` | Old prototype, old Limerick-era docs, unused photos. Never published. |
+| `_archive/` | Old prototype and old docs. Never published. |
 | `_config.yml` | Tells GitHub Pages to publish only the site, not the docs. |
 
 ## Turn the site on (GitHub Pages)
@@ -35,7 +51,3 @@ Live app: https://novashiv11.github.io/novas-pack/ (open in Chrome or Safari, th
 ## After changing any app file
 
 Bump `VERSION` in `sw.js` (and add any new JS file to its precache list), so installed phones fetch the new version.
-
-## Add the Discord join button
-
-Open `site.js`, paste your Discord invite link between the quotes on the `COMMUNITY_URL` line (e.g. `https://discord.gg/abc123`), and commit. The Pack Card page then shows the "Join the pack chat" button.
