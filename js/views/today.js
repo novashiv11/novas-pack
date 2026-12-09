@@ -31,6 +31,8 @@ const ITEMS = {
 function trainHint(p) {
   try {
     const a = gameOf(p), q = a.daily, pr = q && a.progress && a.progress[q.skillId];
+    // Day 1 (no sessions yet): plain words, no level jargon.
+    if (!S.events.some((e) => e.petId === p.id && e.type === "training")) return "Just 1 minute · tap to start";
     if (pr && pr.next) return `${pr.ready ? `Level ${pr.next} check ready` : pr.needDay ? `Level ${pr.next} check: one more day` : `${pr.toGo} more to Level ${pr.next} check`} · 1 min counts`;
   } catch { /* fall through */ }
   return "1 min counts";

@@ -235,7 +235,12 @@ export function welcome(main, arg, sub) {
       h("span.st-sky", { "aria-hidden": "true" }, h("span.st-sun"), h("span.st-cloud.c1"), h("span.st-cloud.c2")),
       nova,
       h("h1", { tabindex: "-1", id: "page-title" }, "Tiny daily wins with your pet."),
-      h("p.lede", "One minute a day. Free.")),
+      h("p.lede", "One minute a day. Free, private, no account."),
+      // What it actually does, in three glances (for people opening a shared link).
+      h("ul.wel-what", { "aria-label": "What it does" },
+        h("li", h("span", { "aria-hidden": "true" }, "✅"), "Log the day in one tap"),
+        h("li", h("span", { "aria-hidden": "true" }, "🎯"), "Train in 1 minute"),
+        h("li", h("span", { "aria-hidden": "true" }, "🩺"), "Health and vet notes"))),
     h("div.welcome-ctas",
       h("a.btn.btn-blue.wide", { href: "#/welcome/add", "data-k": "wel-add" }, "Add my pet"),
       h("a.btn.btn-line.wide", { href: "#/ready", "data-k": "wel-ready" }, "No pet yet? Get ready")),

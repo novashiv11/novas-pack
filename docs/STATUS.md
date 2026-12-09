@@ -42,6 +42,7 @@ The **co-captain** (Claude, the main session) updates this file after every step
 | v14.x (8 Dec, autonomous batches) | Know your pet drives training (weekly skill, reward tip, session length) and asks again after 90 days; Send feedback (Instagram DM); Mission shows your pet; fixed negative session count; heel pictures; focus on challenge toggle; Academy ranks folded, Adventures one XP note, past sessions folded; share-card code loads only when sharing; Nova only where it helps (no empty Today-so-far, no repeated empty states); accessibility scan 0 violations (WCAG 2.2 AA, 15 screens, light/dark) |
 | QA v14 (8 Dec) | Independent QA agent, all journeys at 390/360 light/dark: 0 Critical, 0 Major. Fixed minors: timer length now follows the Know-your-pet plan everywhere; one-line log toast on small phones; Train under 2 screens (oversized fold arrow) |
 | v15 (9 Dec) | Daily nudge without a server (opt-in, More): Android installed app uses Periodic Background Sync; in the evening, if nothing was logged today, one kind notification (once a day, checked on the phone, nothing sent anywhere). iPhone/other: says so and points to the calendar reminder. Welcome screen offers Know your pet |
+| v15.x (9 Dec) | First-run for shared-link visitors: Welcome says what it does (log in one tap, train in 1 minute, health and vet notes); day-1 training row in plain words; Tell a friend; README rewritten |
 
 Tests: 27 game tests pass; smoke runs at 320 px light and 390 px dark with no errors, no sideways scroll and no small targets.
 

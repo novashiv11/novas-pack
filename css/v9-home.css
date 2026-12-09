@@ -240,3 +240,9 @@
 .welcome .wel-links details{flex:1 1 100%;text-align:center}
 .welcome .wel-links details[open]{text-align:left}
 .ob-know{display:block;margin:10px auto 0;min-height:44px;font-weight:800}
+/* v15: what the app does, on the welcome sky */
+.wel-what{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.wel-what li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.72);color:#1E1B17;font-weight:700;font-size:var(--t12)}
+.tod-night .wel-what li{background:rgba(255,255,255,.14);color:#F5EEE4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wel-what li{background:rgba(255,255,255,.12);color:#F5EEE4}}
+:root[data-theme="dark"] .wel-what li{background:rgba(255,255,255,.12);color:#F5EEE4}
