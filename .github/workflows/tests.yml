@@ -26,5 +26,6 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # apt mirrors sometimes hiccup: one retry before giving up
+      - run: npx playwright install --with-deps chromium || (sleep 20 && npx playwright install --with-deps chromium)
       - run: npm test
