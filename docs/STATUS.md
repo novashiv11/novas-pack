@@ -43,6 +43,7 @@ The **co-captain** (Claude, the main session) updates this file after every step
 | QA v14 (8 Dec) | Independent QA agent, all journeys at 390/360 light/dark: 0 Critical, 0 Major. Fixed minors: timer length now follows the Know-your-pet plan everywhere; one-line log toast on small phones; Train under 2 screens (oversized fold arrow) |
 | v15 (9 Dec) | Daily nudge without a server (opt-in, More): Android installed app uses Periodic Background Sync; in the evening, if nothing was logged today, one kind notification (once a day, checked on the phone, nothing sent anywhere). iPhone/other: says so and points to the calendar reminder. Welcome screen offers Know your pet |
 | v15.x (9 Dec) | First-run for shared-link visitors: Welcome says what it does (log in one tap, train in 1 minute, health and vet notes); day-1 training row in plain words; Tell a friend; README rewritten |
+| Tests (11 Dec) | A real test suite in the repo: `npm test` = unit (XP caps, ranks, progress maths, content completeness, no dose wording) + offline-cache check + end-to-end journeys (2 phone sizes, light/dark, Undo, Know your pet, log-after, challenge, backup validation, injection probes) + axe WCAG 2.2 AA. GitHub Actions runs it on every push. Mutation-tested: it catches broken taps and broken logging |
 
 Tests: 27 game tests pass; smoke runs at 320 px light and 390 px dark with no errors, no sideways scroll and no small targets.
 

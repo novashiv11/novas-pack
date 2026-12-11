@@ -1,0 +1,30 @@
+# Runs the app's tests on every push and pull request: unit (game rules, content, offline cache),
+# end-to-end journeys on two phone sizes in light and dark, and an accessibility scan.
+# Read-only: no secrets, no deploys. A red run means the change broke something before anyone sees it.
+name: Tests
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

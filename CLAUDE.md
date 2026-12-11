@@ -24,7 +24,7 @@ Light: blue `#1F4E6E` (CSS var `--spruce`), oat bg `#F3F2EB`, ink `#1E1B17`, mut
 6. GDPR by design: data on device, no accounts, backup/export/delete.
 
 ## Working rules (save usage)
-- Build directly, smallest diff. No research agents. One small QA pass (headless phone check at 390px: no console errors, no sideways scroll) for app changes; a separate QA agent only for big releases.
+- Build directly, smallest diff. No research agents. **Run `npm test` before every push** (unit + content + offline-cache tests, end-to-end journeys at 390/360 light/dark, axe a11y). GitHub Actions runs it on every push too (`.github/workflows/tests.yml`). Add a test when you fix a bug. A separate QA agent only for big releases.
 - Commit as Shiv, push to `main` (Pages deploys main/root): `git -c user.name=Claude -c user.email=noreply@anthropic.com commit --author="Shiv <340319757+novashiv11@users.noreply.github.com>"`.
 - After shipping, update `docs/STATUS.md` (a few lines) and the CRQ row.
 
